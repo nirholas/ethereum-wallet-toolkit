@@ -48,7 +48,7 @@ import re
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from multiprocessing import cpu_count
+from multiprocessing import Event, cpu_count
 from typing import Optional
 
 from eth_account import Account
@@ -134,26 +134,40 @@ def mine_vanity_address(
     return None
 
 
+# Set in each pool worker by _init_worker. The parent sets it once any worker
+# has a match, so the others stop instead of mining on to a match of their own
+# that nobody will read.
+_stop_event = None
+
+
+def _init_worker(stop_event) -> None:
+    """Pool initializer: give the worker the shared stop signal."""
+    global _stop_event
+    _stop_event = stop_event
+
+
 def worker_mine(
     worker_id: int,
     prefix: Optional[str],
     suffix: Optional[str],
     case_sensitive: bool,
-    batch_size: int = 10000
-) -> tuple[str, str, int]:
+    batch_size: int = 200
+) -> Optional[tuple[str, str, int]]:
     """
     Worker function for parallel mining.
-    
-    Each worker mines in batches and returns when a match is found.
+
+    Each worker mines in batches and returns when a match is found, or None
+    when another worker found one first.
     """
     total_attempts = 0
-    
-    while True:
+
+    while _stop_event is None or not _stop_event.is_set():
         result = mine_vanity_address(prefix, suffix, case_sensitive, batch_size)
         if result:
             address, private_key, attempts = result
             return address, private_key, total_attempts + attempts
         total_attempts += batch_size
+    return None
 
 
 def estimate_difficulty(prefix: Optional[str], suffix: Optional[str], case_sensitive: bool) -> int:
@@ -280,7 +294,12 @@ Examples:
             )
         else:
             # Multi-threaded mode
-            with ProcessPoolExecutor(max_workers=args.threads) as executor:
+            stop_event = Event()
+            with ProcessPoolExecutor(
+                max_workers=args.threads,
+                initializer=_init_worker,
+                initargs=(stop_event,),
+            ) as executor:
                 futures = [
                     executor.submit(
                         worker_mine,
@@ -292,7 +311,8 @@ Examples:
                 # Wait for first result
                 for future in as_completed(futures):
                     address, private_key, attempts = future.result()
-                    # Cancel remaining workers
+                    # Stop the remaining workers
+                    stop_event.set()
                     for f in futures:
                         f.cancel()
                     break

@@ -39,6 +39,11 @@ from typing import Optional, List
 from eth_account import Account
 from eth_account.hdaccount import generate_mnemonic, ETHEREUM_DEFAULT_PATH
 
+try:
+    from eth_account.hdaccount import Language
+except ImportError:  # eth-account releases before the Language enum take plain strings
+    Language = None
+
 # Enable HD wallet features
 Account.enable_unaudited_hdwallet_features()
 
@@ -80,7 +85,7 @@ def generate_wallet(
     """
     if use_mnemonic:
         # generate_mnemonic takes num_words directly
-        mnemonic = generate_mnemonic(word_count, language)
+        mnemonic = generate_mnemonic(word_count, Language(language.lower()) if Language else language)
         path = derivation_path or DEFAULT_DERIVATION_PATH
         
         account = Account.from_mnemonic(mnemonic, passphrase=passphrase, account_path=path)

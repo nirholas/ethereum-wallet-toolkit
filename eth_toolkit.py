@@ -46,7 +46,7 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
-from multiprocessing import cpu_count
+from multiprocessing import Event, cpu_count
 from typing import Optional
 
 from eth_account import Account
@@ -54,6 +54,11 @@ from eth_account.messages import encode_defunct
 from eth_account.hdaccount import ETHEREUM_DEFAULT_PATH
 from eth_keys import keys
 import rlp
+
+try:
+    from eth_account.hdaccount import Language
+except ImportError:  # eth-account releases before the Language enum take plain strings
+    Language = None
 
 
 # Enable HD wallet features
@@ -128,6 +133,21 @@ def create_wallet() -> WalletResult:
     )
 
 
+def to_mnemonic_language(language: str):
+    """Convert a language name such as "english" to what eth-account expects.
+
+    eth-account 0.13 and later take a ``Language`` enum member, older
+    releases take the plain string.
+    """
+    if Language is None:
+        return language
+    try:
+        return Language(language.lower())
+    except ValueError:
+        supported = ", ".join(member.value for member in Language)
+        raise ValueError(f"Unsupported mnemonic language '{language}'. Supported: {supported}")
+
+
 def create_wallet_with_mnemonic(
     num_words: int = 12,
     language: str = "english",
@@ -138,7 +158,7 @@ def create_wallet_with_mnemonic(
     account, mnemonic = Account.create_with_mnemonic(
         passphrase=passphrase,
         num_words=num_words,
-        language=language,
+        language=to_mnemonic_language(language),
         account_path=derivation_path
     )
     return WalletResult(
@@ -708,6 +728,18 @@ def mine_vanity_single(
     return None
 
 
+# Set in each pool worker by _init_vanity_worker. The parent sets it once any
+# worker has a match, so the others stop instead of mining on to a match of
+# their own that nobody will read.
+_vanity_stop_event = None
+
+
+def _init_vanity_worker(stop_event) -> None:
+    """Pool initializer: give the worker the shared stop signal."""
+    global _vanity_stop_event
+    _vanity_stop_event = stop_event
+
+
 def worker_mine_vanity(
     worker_id: int,
     prefix: Optional[str],
@@ -723,12 +755,15 @@ def worker_mine_vanity(
     zeros: bool = False,
     regex_pattern: Optional[str] = None,
     contract: bool = False,
-    batch_size: int = 10000
-) -> tuple:
-    """Worker function for parallel vanity mining."""
+    batch_size: int = 200
+) -> Optional[tuple]:
+    """Worker function for parallel vanity mining.
+
+    Returns the match, or None when another worker found one first.
+    """
     total_attempts = 0
-    
-    while True:
+
+    while _vanity_stop_event is None or not _vanity_stop_event.is_set():
         result = mine_vanity_single(
             prefix, suffix, contains, case_sensitive,
             letters_only, numbers_only, mirror,
@@ -742,6 +777,7 @@ def worker_mine_vanity(
             address, key, attempts = result
             return address, key, total_attempts + attempts
         total_attempts += batch_size
+    return None
 
 
 def generate_vanity_address(
@@ -781,7 +817,12 @@ def generate_vanity_address(
             else:
                 address, private_key, attempts = result_tuple
         else:
-            with ProcessPoolExecutor(max_workers=threads) as executor:
+            stop_event = Event()
+            with ProcessPoolExecutor(
+                max_workers=threads,
+                initializer=_init_vanity_worker,
+                initargs=(stop_event,),
+            ) as executor:
                 futures = [
                     executor.submit(
                         worker_mine_vanity,
@@ -799,6 +840,7 @@ def generate_vanity_address(
                         address, private_key, attempts, deployer_address = result_tuple
                     else:
                         address, private_key, attempts = result_tuple
+                    stop_event.set()
                     for f in futures:
                         f.cancel()
                     break
