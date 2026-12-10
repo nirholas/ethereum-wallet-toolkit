@@ -19,9 +19,13 @@ pip install -r requirements.txt     # CLI dependency (eth-account)
 ./run_all_tests.sh                  # installs and tests the five MCP servers
 pytest keystore-mcp-server/tests -v # one server (install it first: pip install -e ./keystore-mcp-server)
 
-cd web && npm install
+cd web && npm ci
 npm test                            # vitest
-npm run build                       # vite build, then copies ../docs to dist/docs
+npm run build                       # vite build, then copies ../docs and the llms files to dist/
+
+cd offline-build && npm ci          # pinned esbuild and ethereumjs libraries
+npm test                            # node smoke test of src/wallet.js
+npm run build                       # writes ../offline1.html (a build artifact, gitignored)
 ```
 
 Deploys are manual (GitHub Actions is not used): see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

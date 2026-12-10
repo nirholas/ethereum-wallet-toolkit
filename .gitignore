@@ -123,3 +123,6 @@ seed*.json
 
 # MCP Registry tokens
 .mcpregistry_*
+
+# offline-build output
+offline1.html

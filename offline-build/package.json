@@ -1,0 +1,29 @@
+{
+  "name": "ethereum-wallet-toolkit-offline-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bundles the single-file offline Ethereum wallet page with esbuild and the official ethereumjs libraries",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "build:simple": "node build-simple.js",
+    "test": "node test-wallet.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@ethereumjs/common": "4.4.0",
+    "@ethereumjs/rlp": "5.0.2",
+    "@ethereumjs/tx": "5.4.0",
+    "@ethereumjs/util": "9.1.0",
+    "@noble/hashes": "1.8.0",
+    "@scure/bip32": "1.7.0",
+    "@scure/bip39": "1.6.0",
+    "ethereum-cryptography": "2.2.1",
+    "events": "3.3.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  }
+}
