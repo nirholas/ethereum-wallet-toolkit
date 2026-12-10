@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nirholas/signing-mcp-server",
+  "description": "Sign Ethereum messages - EIP-191, EIP-712 typed data, Permit2, signature verification and recovery",
+  "title": "Ethereum & EVM Message Signing",
+  "repository": {
+    "url": "https://github.com/nirholas/ethereum-wallet-toolkit",
+    "source": "github",
+    "subfolder": "signing-mcp-server"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "signing-mcp-server",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

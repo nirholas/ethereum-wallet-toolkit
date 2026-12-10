@@ -1,84 +1,24 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.nirholas/ethereum-wallet-toolkit",
-  "title": "Ethereum Wallet Toolkit MCP",
-  "description": "ETH wallet toolkit - keystore, signing, typed data, validation",
-  "license": "MIT",
-  "authors": [
-    {
-      "name": "nich",
-      "url": "https://github.com/nirholas"
-    }
-  ],
+  "name": "io.github.nirholas/ethereum-wallet-mcp",
+  "description": "Generate Ethereum wallets with BIP39 mnemonics, HD paths, vanity addresses, private key backup",
+  "title": "Ethereum Wallet Generator",
   "repository": {
     "url": "https://github.com/nirholas/ethereum-wallet-toolkit",
-    "source": "github"
+    "source": "github",
+    "subfolder": "ethereum-wallet-mcp"
   },
-  "websiteUrl": "https://github.com/nirholas/ethereum-wallet-toolkit",
   "version": "1.0.0",
-  "links": {
-    "homepage": "https://github.com/nirholas/ethereum-wallet-toolkit",
-    "bugs": "https://github.com/nirholas/ethereum-wallet-toolkit/issues",
-    "pypi": "https://pypi.org/project/ethereum-wallet-mcp/"
-  },
-  "icons": [
-    {
-      "src": "https://raw.githubusercontent.com/nirholas/g1t/d9a0ee206b8136472c04384905999369f198b3c9/milady.svg",
-      "mimeType": "image/svg+xml",
-      "sizes": ["any"]
-    }
-  ],
   "packages": [
     {
       "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
       "identifier": "ethereum-wallet-mcp",
       "version": "1.0.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
       }
-    },
-    {
-      "registryType": "pypi",
-      "identifier": "keystore-mcp-server",
-      "version": "1.0.0",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      }
-    },
-    {
-      "registryType": "pypi",
-      "identifier": "signing-mcp-server",
-      "version": "1.0.0",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      }
-    },
-    {
-      "registryType": "pypi",
-      "identifier": "transaction-mcp-server",
-      "version": "1.0.0",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      }
-    },
-    {
-      "registryType": "pypi",
-      "identifier": "validation-mcp-server",
-      "version": "1.0.0",
-      "runtimeHint": "uvx",
-      "transport": {
-        "type": "stdio"
-      }
     }
-  ],
-  "_meta": {
-    "io.modelcontextprotocol.registry/publisher-provided": {
-      "keywords": ["ethereum", "wallet", "keystore", "signing", "mcp", "eip-712"],
-      "category": "Blockchain"
-    }
-  }
+  ]
 }

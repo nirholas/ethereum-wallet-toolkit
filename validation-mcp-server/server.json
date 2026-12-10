@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nirholas/validation-mcp-server",
+  "description": "Validate Ethereum addresses, keys, checksums, keccak256 hashes, function selectors, ENS",
+  "title": "Ethereum Address Validator",
+  "repository": {
+    "url": "https://github.com/nirholas/ethereum-wallet-toolkit",
+    "source": "github",
+    "subfolder": "validation-mcp-server"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "validation-mcp-server",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

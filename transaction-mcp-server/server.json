@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.nirholas/transaction-mcp-server",
+  "description": "Build and sign Ethereum transactions - EIP-1559, gas estimation, RLP, ERC-20 transfers",
+  "title": "Ethereum Transaction Builder",
+  "repository": {
+    "url": "https://github.com/nirholas/ethereum-wallet-toolkit",
+    "source": "github",
+    "subfolder": "transaction-mcp-server"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "transaction-mcp-server",
+      "version": "1.0.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
