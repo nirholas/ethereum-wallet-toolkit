@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+	<meta name="referrer" content="no-referrer">
+	<link rel="canonical" href="https://ethereum-wallet-toolkit.nirholas.workers.dev/">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Ethereum Wallet Toolkit">
+	<meta property="og:title" content="EVM Vanity Wallet Generator">
+	<meta property="og:description" content="Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.">
+	<meta property="og:url" content="https://ethereum-wallet-toolkit.nirholas.workers.dev/">
+	<meta property="og:image" content="https://ethereum-wallet-toolkit.nirholas.workers.dev/og.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="EVM Vanity Wallet Generator">
+	<meta name="twitter:description" content="Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.">
+	<meta name="twitter:image" content="https://ethereum-wallet-toolkit.nirholas.workers.dev/og.png">
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EVM Vanity Wallet Generator", "url": "https://ethereum-wallet-toolkit.nirholas.workers.dev/", "description": "Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "codeRepository": "https://github.com/nirholas/ethereum-wallet-toolkit", "license": "https://opensource.org/licenses/MIT"}</script>
+	<title>EVM vanity wallet generator · Ethereum Wallet Toolkit</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.">
+	<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+	<style>*{box-sizing:border-box}:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--fg:#f0f0f0;--muted:#888;--border:#ffffff14;--bg:#111;--card-bg:#0f0f0f;--ok-bg:#4ade801f;--ok-fg:#4ade80;--warn-bg:#fbbf241a;--warn-fg:#fbbf24;--bad-bg:#ef44441a;--bad-fg:#f87171;--header-h:3.5rem;--duration-fast:.15s;--duration-instant:80ms;--font-display:"Space Grotesk", "Inter", system-ui, sans-serif}body{color:var(--fg);background:#000;flex-direction:column;min-height:100vh;margin:0;font:15px/1.5 Inter,system-ui,-apple-system,sans-serif;display:flex}main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:2.5rem 1rem 4rem}h1{font-size:1.5rem;font-family:var(--font-display);letter-spacing:-.02em;margin:0 0 .25rem}p.lede{color:var(--muted);margin:0 0 1.5rem}label{color:var(--muted);margin:1rem 0 .25rem;font-size:.8rem;display:block}.card{border:1px solid var(--border);background:var(--card-bg);border-radius:10px;margin-bottom:1rem;padding:1.1rem 1.25rem}.card h2{font-size:.95rem;font-family:var(--font-display);letter-spacing:-.01em;margin:0 0 .35rem}.card .desc{color:var(--muted);margin:0 0 .35rem;font-size:.8rem}input[type=text],input[type=password],select{font:inherit;width:100%;color:var(--fg);background:#1a1a1a;border:1px solid #ffffff1f;border-radius:6px;padding:.55rem .7rem;font-family:ui-monospace,monospace}input:focus,select:focus{border-color:#ffffff4d;outline:none}input.invalid{border-color:var(--bad-fg);background:#ef44440f}.row2{grid-template-columns:1fr 1fr;gap:.75rem;display:grid}@media (max-width:600px){.row2{grid-template-columns:1fr}}.preview{word-break:break-all;border:1px solid var(--border);background:#1a1a1a;border-radius:6px;min-height:2.4em;margin-top:.55rem;padding:.65rem .75rem;font-family:ui-monospace,monospace;font-size:.9rem;line-height:1.4}.preview .pfx,.preview .sfx{color:#0a0a0a;background:linear-gradient(90deg,#a78bfa,#22d3ee);border-radius:3px;padding:0 3px;font-weight:700}.preview .rest{color:#555}.meter{gap:4px;margin-top:.65rem;display:flex}.meter .seg{height:7px;transition:background var(--duration-fast);background:#2a2a2a;border-radius:4px;flex:1}.lit-1,.lit-2,.lit-3{background:#4caf50!important}.lit-4,.lit-5{background:#fb8c00!important}.lit-6{background:#d32f2f!important}.row{color:var(--muted);justify-content:space-between;align-items:center;margin-top:.55rem;font-size:.85rem;display:flex}.preset-row{flex-wrap:wrap;gap:.35rem;margin-top:.4rem;display:flex}.preset{cursor:pointer;color:#bbb;background:#1a1a1a;border:1px solid #ffffff1a;border-radius:999px;padding:.25rem .65rem;font-size:.75rem}.preset:hover{background:#242424;border-color:#fff3}.case-tag{border-radius:999px;padding:.12rem .5rem;font-size:.72rem;font-weight:600}.case-ci{color:#4ade80;background:#4ade801f}.case-cs{color:#c4b5fd;background:linear-gradient(90deg,#a78bfa2e,#22d3ee2e);border:1px solid #a78bfa40}.cores{border-top:1px solid var(--border);margin-top:1.1rem;padding-top:1rem}.cores .cores-head{justify-content:space-between;align-items:baseline;display:flex}.cores .cores-head label{margin:0}.cores .cores-val{color:var(--fg);font-family:ui-monospace,monospace;font-size:.85rem}.cores .cores-val b{color:#fff;font-size:1rem}.cores-row{align-items:center;gap:.75rem;margin-top:.55rem;display:flex}.cores-row input[type=range]{appearance:none;cursor:pointer;background:#2a2a2a;border-radius:999px;outline:none;flex:1;height:5px;margin:0}.cores-row input[type=range]::-webkit-slider-thumb{appearance:none;cursor:pointer;width:18px;height:18px;transition:transform var(--duration-instant);background:#fff;border:3px solid #000;border-radius:50%;box-shadow:0 0 0 1px #fff3}.cores-row input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}.cores-row input[type=range]::-moz-range-thumb{cursor:pointer;background:#fff;border:3px solid #000;border-radius:50%;width:18px;height:18px;box-shadow:0 0 0 1px #fff3}.cores-row input[type=range]:disabled{opacity:.4;cursor:not-allowed}.cores-row input[type=range]:focus-visible{box-shadow:0 0 0 2px #ffffff59}.cores .cores-hint{color:var(--muted);margin-top:.45rem;font-size:.72rem}.cores-ticks{gap:.35rem;margin-top:.55rem;display:flex}.cores-ticks button{font:inherit;color:#bbb;cursor:pointer;background:#1a1a1a;border:1px solid #ffffff1a;border-radius:999px;padding:.2rem .55rem;font-size:.72rem}.cores-ticks button:hover{background:#242424;border-color:#fff3}.cores-ticks button[aria-pressed=true]{color:#000;background:#fff;border-color:#fff;font-weight:600}.actions{flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:1.25rem;display:flex}.btn{font:inherit;color:var(--fg);cursor:pointer;background:#1a1a1a;border:1px solid #ffffff1f;border-radius:6px;padding:.55rem 1.1rem}.btn:hover{background:#222}.btn.primary{color:#000;background:#fff;border-color:#fff;font-weight:600}.btn.primary:hover{background:#e8e8e8}.btn:disabled{opacity:.35;cursor:not-allowed}.progress{border:1px solid var(--border);background:#111;border-radius:8px;margin-top:1.25rem;padding:.9rem 1.1rem;font-family:ui-monospace,monospace;font-size:.85rem}.progress.paused{opacity:.75}.progress .live{justify-content:space-between;align-items:center;gap:1rem;display:flex}.progress .stat{color:#fff;font-size:1.1rem;font-weight:600}.progress .scan{color:#555;word-break:break-all;min-height:1.4em;margin-top:.35rem;font-family:ui-monospace,monospace;font-size:.85rem}.paused-tag{background:var(--warn-bg);color:var(--warn-fg);vertical-align:middle;border:1px solid #fbbf2433;border-radius:999px;margin-left:.5rem;padding:.1rem .5rem;font-size:.7rem;font-weight:600;display:inline-block}.result{background:#a78bfa0d;border:1px solid #a78bfa38;border-radius:10px;margin-top:1.25rem;padding:1.1rem 1.25rem}.result h3{color:#fff;margin:0 0 .4rem;font-size:1rem}.result .out-row{word-break:break-all;background:#111;border:1px solid #ffffff14;border-radius:6px;align-items:baseline;gap:.5rem;margin-top:.5rem;padding:.55rem .65rem;font-family:ui-monospace,monospace;font-size:.82rem;display:flex}.result .out-row .k{color:#a78bfa;flex:none;min-width:5.5rem;display:inline-block}.result .out-row .v{flex:1}.result .pfx,.result .sfx{color:#0a0a0a;background:linear-gradient(90deg,#a78bfa,#22d3ee);border-radius:3px;padding:0 3px;font-weight:700}.result .meta{color:var(--muted);margin:.65rem 0 0;font-size:.8rem}.export{border-top:1px solid var(--border);margin-top:1.1rem;padding-top:1rem}.export h4{color:#fff;font-size:.88rem;font-family:var(--font-display);margin:0 0 .5rem}.export .sub{color:var(--muted);margin:0 0 .55rem;font-size:.76rem}.pk-field{align-items:stretch;gap:.5rem;margin-top:.4rem;display:flex}.pk-field input{font-size:.8rem}.pk-blur{filter:blur(5px);-webkit-user-select:none;user-select:none;transition:filter var(--duration-fast)}.warn{background:var(--warn-bg);color:var(--warn-fg);border:1px solid #fbbf2426;border-radius:6px;margin-top:1rem;padding:.65rem .85rem;font-size:.8rem}.warn strong{color:#fca5a5}.error{background:var(--bad-bg);color:var(--bad-fg);border:1px solid #ef444426;border-radius:6px;margin-top:1rem;padding:.6rem .85rem;font-size:.85rem}.ok{background:var(--ok-bg);color:var(--ok-fg);border:1px solid #4ade8026;border-radius:6px;margin-top:.6rem;padding:.6rem .85rem;font-size:.82rem}.secure-note{color:var(--muted);border:1px solid var(--border);background:#0a0a0a;border-radius:8px;align-items:flex-start;gap:.5rem;margin-bottom:1rem;padding:.65rem .8rem;font-size:.78rem;display:flex}.secure-note svg{color:#4ade80;flex:none;margin-top:1px}.skip-link{position:absolute;left:-9999px}.skip-link:focus{z-index:9999;color:#fff;background:#0c0c0c;border:1px solid #ffffff1a;border-radius:6px;padding:.5rem 1rem;text-decoration:none;top:1rem;left:1rem}.wordmark-dot{background:#fff;border-radius:50%;width:8px;height:8px;display:inline-block;box-shadow:0 0 10px #8b5cf699}.skip-link{color:#000;z-index:10;background:#fff;border-radius:6px;padding:.4rem .8rem;position:absolute;top:.5rem;left:-9999px}.skip-link:focus{left:.5rem}.site-head{border-bottom:1px solid var(--border);background:#050505}.site-head nav{flex-wrap:wrap;align-items:center;gap:1.1rem;max-width:720px;margin:0 auto;padding:.8rem 1rem;font-size:.85rem;display:flex}.site-head .brand{font-family:var(--font-display);color:#fff;letter-spacing:-.01em;margin-right:auto;font-weight:700;text-decoration:none}.site-head a{color:var(--muted);border-radius:4px;padding:.15rem .25rem;text-decoration:none}.site-head a:hover{color:#fff}.site-head a:focus-visible{outline-offset:2px;outline:2px solid #a78bfa}.site-head a[aria-current=page]{color:#fff}.site-foot{border-top:1px solid var(--border);color:#555;text-align:center;padding:1.2rem 1rem 2rem;font-size:.78rem}.site-foot a{color:#888}</style>
+
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <script type="module" crossorigin src="./assets/index-CYY4sdfJ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/wordlist-BNtoKd1P.js">
+</head>
+<body>
+	<a href="#main-content" class="skip-link">Skip to main content</a>
+	<header class="site-head">
+		<nav aria-label="Toolkit">
+			<a class="brand" href="./index.html">Ethereum Wallet Toolkit</a>
+			<a href="./index.html" aria-current="page">Vanity wallet</a>
+			<a href="./create2.html">CREATE2 vanity</a>
+			<a href="https://github.com/nirholas/ethereum-wallet-toolkit">GitHub</a>
+		</nav>
+	</header>
+
+	<main id="main-content">
+		<h1>✦ EVM vanity wallet generator</h1>
+		<p class="lede">
+			Grind a real Ethereum / EVM wallet whose address starts or ends with characters of your choice — for a treasury, a deployer, or anywhere a memorable
+			<code>0x</code> address matters. The result is a normal secp256k1 keypair you can import into <strong>MetaMask</strong>, ethers, viem or Rabby.
+			<strong>Runs entirely in your browser.</strong> The private key is never transmitted anywhere.
+		</p>
+
+		<div class="secure-note">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			<span>
+				This is an <strong>EOA</strong> grinder — it searches private keys directly, so you own the resulting address.
+				(<a href="./create2.html" style="color:#a78bfa">CREATE2</a> is the sibling tool for vanity <em>smart-contract</em> addresses, where you grind a salt instead of a key.)
+				Keys are generated with your browser's CSPRNG, each match is re-derived and verified before it's shown, and the export below is an encrypted keystore by default.
+			</span>
+		</div>
+
+		<div class="card">
+			<h2>Pattern</h2>
+			<p class="desc">
+				Hex characters only (0–9, a–f). Each extra character is 16× harder.
+				<strong>Mixed case</strong> (e.g. <code>BeeF</code>) matches the EIP-55 checksum — visually distinctive, ~2× harder per letter.
+			</p>
+
+			<div class="row2">
+				<div>
+					<label for="prefix">Prefix (after 0x)</label>
+					<input id="prefix" type="text" maxlength="10" placeholder="e.g. beef or BeeF" autocomplete="off" spellcheck="false" />
+				</div>
+				<div>
+					<label for="suffix">Suffix</label>
+					<input id="suffix" type="text" maxlength="10" placeholder="e.g. dead" autocomplete="off" spellcheck="false" />
+				</div>
+			</div>
+
+			<div class="preset-row" id="word-chips" aria-label="Quick-pick patterns" style="margin-top:.6rem"></div>
+
+			<div class="preview" id="preview" aria-live="polite"></div>
+
+			<div class="meter" aria-hidden="true">
+				<div class="seg" data-seg="1"></div><div class="seg" data-seg="2"></div>
+				<div class="seg" data-seg="3"></div><div class="seg" data-seg="4"></div>
+				<div class="seg" data-seg="5"></div><div class="seg" data-seg="6"></div>
+			</div>
+
+			<div class="row">
+				<span id="est">type a pattern to see estimated time</span>
+				<span id="case-tag"></span>
+			</div>
+
+			<div class="cores">
+				<div class="cores-head">
+					<label for="core-count">Compute — CPU cores to use</label>
+					<span class="cores-val"><b id="core-count-val">4</b> / <span id="core-max">8</span></span>
+				</div>
+				<div class="cores-row">
+					<input id="core-count" type="range" min="1" max="8" value="4" step="1" aria-label="Number of CPU cores to use for grinding" />
+				</div>
+				<div class="cores-ticks" id="core-ticks" aria-label="Quick core presets"></div>
+				<div class="cores-hint">More cores = faster, but a heavier load on your machine. Pause anytime to free them.</div>
+			</div>
+
+			<div class="actions">
+				<button id="grind" class="btn primary" type="button" disabled>Generate wallet</button>
+				<button id="pause" class="btn" type="button" hidden>Pause</button>
+				<button id="stop" class="btn" type="button" hidden>Stop</button>
+			</div>
+
+			<div id="progress" hidden class="progress">
+				<div class="live">
+					<div>
+						<div class="stat" id="rate">0/s</div>
+						<div style="font-size:.75rem;color:#555">tries/sec across <span id="cores2">?</span> cores<span id="paused-tag" class="paused-tag" hidden>paused</span></div>
+					</div>
+					<div style="text-align:right">
+						<div class="stat"><span id="attempts">0</span></div>
+						<div style="font-size:.75rem;color:#555">attempts · eta <span id="eta">—</span></div>
+					</div>
+				</div>
+				<div class="scan" id="scan"></div>
+			</div>
+
+			<div id="error" hidden class="error"></div>
+			<div id="result" hidden></div>
+		</div>
+	</main>
+
+	<footer class="site-foot">
+		Runs entirely in your browser. No server, no analytics, no key ever leaves this page.
+		Open source on <a href="https://github.com/nirholas/ethereum-wallet-toolkit">GitHub</a> (MIT).
+	</footer>
+</body>
+</html>
