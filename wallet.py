@@ -31,6 +31,7 @@ Github: github.com/nirholas
 
 import argparse
 import json
+import os
 import secrets
 import sys
 from dataclasses import dataclass, asdict
@@ -50,6 +51,24 @@ Account.enable_unaudited_hdwallet_features()
 
 # Constants
 DEFAULT_DERIVATION_PATH = ETHEREUM_DEFAULT_PATH  # m/44'/60'/0'/0/0
+
+
+def write_private_file(path, text: str) -> None:
+    """Write secret material to ``path`` readable by the owner only (mode 0600).
+
+    The file is created with 0600 from the start, so there is no window in which
+    another local user could read it, and an existing file is tightened too.
+    """
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        if hasattr(os, 'fchmod'):
+            os.fchmod(fd, 0o600)
+        with os.fdopen(fd, 'w') as handle:
+            fd = -1
+            handle.write(text)
+    finally:
+        if fd != -1:
+            os.close(fd)
 
 
 @dataclass
@@ -239,8 +258,7 @@ def cmd_generate(args):
     print("=" * 60 + "\n")
     
     if args.output:
-        with open(args.output, 'w') as f:
-            json.dump(asdict(result), f, indent=2)
+        write_private_file(args.output, json.dumps(asdict(result), indent=2))
         print(f"Saved to: {args.output}")
 
 

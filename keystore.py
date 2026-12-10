@@ -30,6 +30,7 @@ Github: github.com/nirholas
 
 import argparse
 import json
+import os
 import sys
 import getpass
 from pathlib import Path
@@ -37,6 +38,24 @@ from typing import Optional, Dict, Any
 from datetime import datetime
 
 from eth_account import Account
+
+
+def write_private_file(path, text: str) -> None:
+    """Write secret material to ``path`` readable by the owner only (mode 0600).
+
+    The file is created with 0600 from the start, so there is no window in which
+    another local user could read it, and an existing file is tightened too.
+    """
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        if hasattr(os, 'fchmod'):
+            os.fchmod(fd, 0o600)
+        with os.fdopen(fd, 'w') as handle:
+            fd = -1
+            handle.write(text)
+    finally:
+        if fd != -1:
+            os.close(fd)
 
 
 def encrypt_keystore(
@@ -114,8 +133,7 @@ def save_keystore(
         filename = f"UTC--{timestamp}--{address}"
         path = Path(filename)
     
-    with open(path, 'w') as f:
-        json.dump(keystore, f, indent=2)
+    write_private_file(path, json.dumps(keystore, indent=2))
     
     return str(path)
 

@@ -81,11 +81,12 @@ def secure_write_file(
     
     try:
         # Write to temp file
-        with open(temp_path, 'wb') as f:
+        # Create it with the final mode so the secret is never readable under
+        # the default umask, then chmod in case the temp file already existed.
+        fd = os.open(temp_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, permissions)
+        with os.fdopen(fd, 'wb') as f:
+            os.chmod(temp_path, permissions)
             f.write(content)
-        
-        # Set permissions on temp file
-        os.chmod(temp_path, permissions)
         
         # Atomic rename
         temp_path.rename(path)

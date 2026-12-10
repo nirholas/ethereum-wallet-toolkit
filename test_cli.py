@@ -259,3 +259,59 @@ def test_vanity_search_finds_match(flag):
     address = out[out.index("0x"):].split()[0]
     body = address[2:].lower()
     assert body.startswith("0") if flag == "--prefix" else body.endswith("0")
+
+
+# --- SECRET FILE PERMISSIONS ---
+
+
+def _mode(path):
+    return os.stat(path).st_mode & 0o777
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")
+def test_generate_output_file_is_owner_only(tmp_path):
+    target = tmp_path / "wallet.json"
+    _, err, code = run_cmd(["generate", "--output", str(target)])
+    assert code == 0, err
+    assert _mode(target) == 0o600
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")
+def test_generate_output_tightens_an_existing_world_readable_file(tmp_path):
+    target = tmp_path / "wallet.json"
+    target.write_text("{}")
+    os.chmod(target, 0o644)
+    _, err, code = run_cmd(["generate", "--output", str(target)])
+    assert code == 0, err
+    assert _mode(target) == 0o600
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")
+def test_keystore_output_file_is_owner_only(tmp_path):
+    target = tmp_path / "keystore.json"
+    _, err, code = run_cmd([
+        "keystore", "--encrypt", "--key", TEST_KEY, "--password", "testpass123",
+        "--output", str(target),
+    ])
+    assert code == 0, err
+    assert _mode(target) == 0o600
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX file modes")
+def test_standalone_modules_write_owner_only_files(tmp_path):
+    wallet_out = tmp_path / "w.json"
+    done = subprocess.run(
+        [sys.executable, "wallet.py", "generate", "--output", str(wallet_out)],
+        capture_output=True, text=True, cwd=ROOT, timeout=60,
+    )
+    assert done.returncode == 0, done.stderr
+    assert _mode(wallet_out) == 0o600
+
+    keystore_out = tmp_path / "k.json"
+    done = subprocess.run(
+        [sys.executable, "keystore.py", "encrypt", "--key", TEST_KEY, "--password", "testpass123",
+         "--output", str(keystore_out)],
+        capture_output=True, text=True, cwd=ROOT, timeout=60,
+    )
+    assert done.returncode == 0, done.stderr
+    assert _mode(keystore_out) == 0o600

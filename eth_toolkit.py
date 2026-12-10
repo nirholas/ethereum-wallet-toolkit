@@ -121,6 +121,28 @@ def validate_public_key(address: str, private_key: str) -> bool:
 
 
 # ============================================================================
+# Secret file output
+# ============================================================================
+
+def write_private_file(path, text: str) -> None:
+    """Write secret material to ``path`` readable by the owner only (mode 0600).
+
+    The file is created with 0600 from the start, so there is no window in which
+    another local user could read it, and an existing file is tightened too.
+    """
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        if hasattr(os, 'fchmod'):
+            os.fchmod(fd, 0o600)
+        with os.fdopen(fd, 'w') as handle:
+            fd = -1
+            handle.write(text)
+    finally:
+        if fd != -1:
+            os.close(fd)
+
+
+# ============================================================================
 # Wallet Generation
 # ============================================================================
 
@@ -315,8 +337,7 @@ def save_keystore(private_key: str, password: str, filepath: str) -> str:
         Path to the saved file
     """
     keystore = encrypt_keystore(private_key, password)
-    with open(filepath, 'w') as f:
-        json.dump(keystore, f, indent=2)
+    write_private_file(filepath, json.dumps(keystore, indent=2))
     return filepath
 
 
@@ -925,13 +946,12 @@ def cmd_generate(args):
         print(f"Path:        {result.derivation_path}")
     
     if args.output:
-        with open(args.output, 'w') as f:
-            json.dump({
-                "address": result.address,
-                "private_key": result.private_key,
-                "mnemonic": result.mnemonic,
-                "derivation_path": result.derivation_path
-            }, f, indent=2)
+        write_private_file(args.output, json.dumps({
+            "address": result.address,
+            "private_key": result.private_key,
+            "mnemonic": result.mnemonic,
+            "derivation_path": result.derivation_path
+        }, indent=2))
         print(f"\nSaved to: {args.output}")
 
 
@@ -1103,8 +1123,7 @@ def cmd_vanity(args):
                     entry["deployer_address"] = r.derivation_path.replace('deployer:', '')
                     entry["contract_address"] = r.address
                 output_data.append(entry)
-            with open(args.output, 'w') as f:
-                json.dump(output_data, f, indent=2)
+            write_private_file(args.output, json.dumps(output_data, indent=2))
             print(f"Saved to: {args.output}")
             
     except KeyboardInterrupt:
@@ -1174,8 +1193,7 @@ def cmd_keystore(args):
         keystore = encrypt_keystore(private_key, password)
         
         if args.output:
-            with open(args.output, 'w') as f:
-                json.dump(keystore, f, indent=2)
+            write_private_file(args.output, json.dumps(keystore, indent=2))
             print(f"Keystore saved to: {args.output}")
         else:
             print(json.dumps(keystore, indent=2))

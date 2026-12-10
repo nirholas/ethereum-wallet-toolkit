@@ -524,14 +524,10 @@
         const z = BigInt('0x' + bytesToHex(msgHash));
         const d = BigInt('0x' + privateKey.replace('0x', ''));
         
-        // Deterministic k using simple hash (not RFC 6979, but sufficient for demo)
-        let k = mod(z + d, CURVE.N);
-        if (k === 0n) k = 1n;
-        
-        // Use crypto.getRandomValues for k to avoid issues
+        // Fresh CSPRNG nonce per signature (not RFC 6979)
         const kBytes = new Uint8Array(32);
         crypto.getRandomValues(kBytes);
-        k = mod(BigInt('0x' + bytesToHex(kBytes)), CURVE.N);
+        let k = mod(BigInt('0x' + bytesToHex(kBytes)), CURVE.N);
         if (k === 0n) k = 1n;
         
         const R = Point.BASE.mul(k);
