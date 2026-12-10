@@ -32,7 +32,16 @@ cd validation-mcp-server && pytest tests/ -v
 
 ### Expected Output
 
-`run_all_tests.sh` runs each server's pytest suite in turn and prints the standard pytest summary line for each one. Every suite should end with `passed` and no failures. Test counts change as tests are added, so none are pinned here.
+`run_all_tests.sh` runs each server's pytest suite in turn and prints the standard pytest summary line for each one. Every suite should end with `passed` and no failures. Counts as run on 2026-12-10 with Python 3.12 (they change as tests are added):
+
+| Suite | Tests passed |
+|-------|--------------|
+| `ethereum-wallet-mcp` | 111 |
+| `signing-mcp-server` | 34 |
+| `keystore-mcp-server` | 74 |
+| `transaction-mcp-server` | 65 |
+| `validation-mcp-server` | 64 |
+| Total | 348 |
 
 ---
 
