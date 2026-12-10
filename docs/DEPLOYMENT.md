@@ -32,10 +32,12 @@ Deploys are manual. GitHub Actions is not used for this site.
 ## Verify
 
 ```bash
-for u in / /create2 /docs/ /og.png /nope; do
-  curl -s -o /dev/null -w "$u %{http_code}\n" https://nirholas.github.io/ethereum-wallet-toolkit$u
-done   # 200 200 200 200 404
+for u in / /create2 /docs/ /og.png /robots.txt /sitemap.xml /llms.txt /llms-full.txt /.well-known/security.txt /nope; do
+  curl -s -o /dev/null -w "$u %{http_code} %{content_type}\n" https://nirholas.github.io/ethereum-wallet-toolkit$u
+done   # 200 for every path except /nope, which is 404
 ```
+
+The build copies the repository root `llms.txt` and `llms-full.txt` into `dist/` (`web/scripts/copy-docs.mjs`), and `web/public/` supplies `robots.txt`, `sitemap.xml` and `.well-known/security.txt`. On a github.io project site these files live under the project path, so they are not the host-root `robots.txt` or `security.txt`; crawlers read the host root at https://nirholas.github.io/robots.txt, which is served by the nirholas.github.io user site and already lists this project's sitemap. The deploy script writes `.nojekyll` so the dot-directory `.well-known` is published.
 
 ## Rollback
 

@@ -18,7 +18,7 @@
 	<meta name="twitter:title" content="CREATE2 Vanity Address Grinder">
 	<meta name="twitter:description" content="Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.">
 	<meta name="twitter:image" content="https://nirholas.github.io/ethereum-wallet-toolkit/og.png">
-	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CREATE2 Vanity Address Grinder", "url": "https://nirholas.github.io/ethereum-wallet-toolkit/create2", "description": "Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "codeRepository": "https://github.com/nirholas/ethereum-wallet-toolkit", "license": "https://opensource.org/licenses/MIT"}</script>
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CREATE2 Vanity Address Grinder", "url": "https://nirholas.github.io/ethereum-wallet-toolkit/create2", "description": "Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "codeRepository": "https://github.com/nirholas/ethereum-wallet-toolkit", "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}</script>
 	<title>Ethereum CREATE2 vanity grinder · Ethereum Wallet Toolkit</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.">
@@ -183,7 +183,7 @@
 	<main id="main-content">
 		<h1>✦ Ethereum CREATE2 vanity grinder</h1>
 		<p class="lede">
-			Grind a vanity smart-contract address by searching <strong>CREATE2 salts</strong> — no private keys involved.
+			Grind a vanity smart-contract address by searching <strong>CREATE2 salts</strong>, with no private keys involved.
 			The result is a deterministic address you can deploy to from your factory of choice (Safe, ERC-4337 SimpleAccount, CreateX, Coinbase Smart Wallet…).
 			Runs entirely in your browser.
 		</p>
@@ -191,8 +191,8 @@
 		<div class="sibling-note">
 			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 			<span>
-				This grinds a vanity <strong>smart-contract</strong> address — you search a salt, and the address is a deterministic function of your factory + init code. No private key is involved.
-				Want a vanity <strong>wallet</strong> you hold the key to? Use the <a href="./index.html">EVM vanity wallet generator</a> — it grinds a real secp256k1 keypair in your browser.
+				This grinds a vanity <strong>smart-contract</strong> address: you search a salt, and the address is a deterministic function of your factory + init code. No private key is involved.
+				Want a vanity <strong>wallet</strong> you hold the key to? Use the <a href="./index.html">EVM vanity wallet generator</a>: it grinds a real secp256k1 keypair in your browser.
 			</span>
 		</div>
 
@@ -211,20 +211,20 @@
 				<button class="preset" type="button" data-deployer="0x0BA5ED0c6AA8c49038F819E587E2633c4A9F428a" data-name="Coinbase Smart Wallet factory">Coinbase Smart Wallet</button>
 			</div>
 
-			<label for="initcode-hash">keccak256(initCode) — 32 bytes</label>
+			<label for="initcode-hash">keccak256(initCode): 32 bytes</label>
 			<input id="initcode-hash" type="text" placeholder="0x… (64 hex chars)" autocomplete="off" spellcheck="false" />
 			<p class="desc" style="margin-top:.4rem">
 				If you have the raw <code>initCode</code> (deploy bytecode + constructor args), paste it below and we'll hash it for you.
 			</p>
-			<label for="initcode-raw" style="margin-top:.5rem">Raw init code (optional — auto-hashes)</label>
+			<label for="initcode-raw" style="margin-top:.5rem">Raw init code (optional: auto-hashes)</label>
 			<textarea id="initcode-raw" rows="3" placeholder="0x… (paste bytecode + ABI-encoded args)"></textarea>
 		</div>
 
 		<div class="card">
 			<h2>2. Pattern</h2>
 			<p class="desc">
-				Hex characters only (0–9, a–f). Each extra character is 16× harder.
-				<strong>Mixed case</strong> (e.g. <code>Beef</code>) matches the EIP-55 checksum — visually distinctive, ~2× harder per letter.
+				Hex characters only (0-9, a-f). Each extra character is 16× harder.
+				<strong>Mixed case</strong> (e.g. <code>Beef</code>) matches the EIP-55 checksum: visually distinctive, ~2× harder per letter.
 			</p>
 
 			<div class="row2">
@@ -258,7 +258,7 @@
 
 			<div class="cores">
 				<div class="cores-head">
-					<label for="core-count">Compute — CPU cores to use</label>
+					<label for="core-count">Compute: CPU cores to use</label>
 					<span class="cores-val"><b id="core-count-val">4</b> / <span id="core-max">8</span></span>
 				</div>
 				<div class="cores-row">
@@ -283,7 +283,7 @@
 					</div>
 					<div style="text-align:right">
 						<div class="stat"><span id="attempts">0</span></div>
-						<div style="font-size:.75rem;color:#555">attempts · eta <span id="eta">—</span></div>
+						<div style="font-size:.75rem;color:#555">attempts · eta <span id="eta">-</span></div>
 					</div>
 				</div>
 				<div class="scan" id="scan"></div>
@@ -321,7 +321,7 @@
 		$('core-count-val').textContent = DEFAULT_CORES;
 		$('cores2').textContent = DEFAULT_CORES;
 
-		// Quick presets: 1, half, max — deduped for low-core machines.
+		// Quick presets: 1, half, max: deduped for low-core machines.
 		const presetVals = [...new Set([1, DEFAULT_CORES, HW_CORES])].sort((a, b) => a - b);
 		const presetLabel = (n) => n === 1 ? '1 core' : n === HW_CORES ? `Max (${n})` : `${n}`;
 		$('core-ticks').innerHTML = presetVals
@@ -361,7 +361,7 @@
 			return prefix + mid + suffix;
 		}
 		function fmtTime(seconds) {
-			if (!isFinite(seconds)) return '—';
+			if (!isFinite(seconds)) return '-';
 			if (seconds < 1) return '<1s';
 			if (seconds < 60) return `~${Math.round(seconds)}s`;
 			if (seconds < 3600) return `~${Math.round(seconds/60)}m`;
@@ -371,7 +371,7 @@
 		}
 		// Map estimated wall-clock seconds → 1..6 difficulty "heat" for the meter
 		// (and the fast/slow tier). Cores-dependent, so easing the slider visibly
-		// cools the meter — the same live feedback as the Solana grinder.
+		// cools the meter: the same live feedback as the Solana grinder.
 		function heatLevel(seconds) {
 			if (seconds <= 0) return 0;
 			if (seconds < 5) return 1;
@@ -445,7 +445,7 @@
 
 		// ── Live preview / validation ──────────────────────────────────────
 		function readPattern() {
-			// Preserve casing — the grinder switches into EIP-55 mode if any char is uppercase.
+			// Preserve casing: the grinder switches into EIP-55 mode if any char is uppercase.
 			const p = $('prefix').value.trim().replace(/^0x/i, '');
 			const s = $('suffix').value.trim();
 			const caseSensitive = /[A-F]/.test(p) || /[A-F]/.test(s);
@@ -480,7 +480,7 @@
 			const secs = total === 0 ? 0 : estSeconds(p.length, s.length, letters, caseSensitive);
 			const heat = heatLevel(secs);
 
-			// Difficulty meter — segments light by estimated wall-clock heat at
+			// Difficulty meter: segments light by estimated wall-clock heat at
 			// the current core count, green → orange → red.
 			document.querySelectorAll('.meter .seg').forEach((seg, i) => {
 				seg.className = 'seg' + (i < heat ? ` lit-${heat}` : '');
@@ -503,7 +503,7 @@
 					? `<span style="background:rgba(255,255,255,0.07);color:#888888;border:1px solid rgba(255,255,255,0.14);padding:.05rem .4rem;border-radius:999px;font-size:.7rem">EIP-55 case-sensitive</span>`
 					: '';
 				$('tier').innerHTML = heat >= 4
-					? '<span class="tier-tag tier-paid">slow — minutes+</span>'
+					? '<span class="tier-tag tier-paid">slow: minutes+</span>'
 					: '<span class="tier-tag tier-free">fast</span>';
 			}
 
@@ -532,7 +532,7 @@
 			return `0x${p ? `<span class="pfx">${esc(p)}</span>` : ''}<span class="scan-mid" style="color:#555">${esc(mid)}</span>${s ? `<span class="sfx">${esc(s)}</span>` : ''}`;
 		}
 
-		// Pattern + core controls can only change between runs — the worker pool
+		// Pattern + core controls can only change between runs: the worker pool
 		// and target pattern are fixed for the lifetime of a grind.
 		function setCoreControlsDisabled(disabled) {
 			coreSlider.disabled = disabled;
@@ -715,7 +715,7 @@
 	</script>
 	<footer class="site-foot">
 		Runs entirely in your browser. No server, no analytics, no key ever leaves this page.
-		Open source on <a href="https://github.com/nirholas/ethereum-wallet-toolkit">GitHub</a> (MIT).
+		Source on <a href="https://github.com/nirholas/ethereum-wallet-toolkit">GitHub</a>. All rights reserved; see the repository LICENSE.
 	</footer>
 </body>
 </html>

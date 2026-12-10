@@ -18,7 +18,7 @@
 	<meta name="twitter:title" content="EVM Vanity Wallet Generator">
 	<meta name="twitter:description" content="Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.">
 	<meta name="twitter:image" content="https://nirholas.github.io/ethereum-wallet-toolkit/og.png">
-	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EVM Vanity Wallet Generator", "url": "https://nirholas.github.io/ethereum-wallet-toolkit/", "description": "Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "codeRepository": "https://github.com/nirholas/ethereum-wallet-toolkit", "license": "https://opensource.org/licenses/MIT"}</script>
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "EVM Vanity Wallet Generator", "url": "https://nirholas.github.io/ethereum-wallet-toolkit/", "description": "Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "codeRepository": "https://github.com/nirholas/ethereum-wallet-toolkit", "author": {"@type": "Person", "name": "nirholas", "url": "https://github.com/nirholas"}}</script>
 	<title>EVM vanity wallet generator · Ethereum Wallet Toolkit</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="Generate an Ethereum / EVM wallet address with the prefix or suffix you choose. Real secp256k1 keypair, multi-core, EIP-55 case matching, encrypted keystore export. Runs entirely in your browser.">
@@ -167,7 +167,7 @@
 	<main id="main-content">
 		<h1>✦ EVM vanity wallet generator</h1>
 		<p class="lede">
-			Grind a real Ethereum / EVM wallet whose address starts or ends with characters of your choice — for a treasury, a deployer, or anywhere a memorable
+			Grind a real Ethereum / EVM wallet whose address starts or ends with characters of your choice, for a treasury, a deployer, or anywhere a memorable
 			<code>0x</code> address matters. The result is a normal secp256k1 keypair you can import into <strong>MetaMask</strong>, ethers, viem or Rabby.
 			<strong>Runs entirely in your browser.</strong> The private key is never transmitted anywhere.
 		</p>
@@ -175,7 +175,7 @@
 		<div class="secure-note">
 			<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 			<span>
-				This is an <strong>EOA</strong> grinder — it searches private keys directly, so you own the resulting address.
+				This is an <strong>EOA</strong> grinder: it searches private keys directly, so you own the resulting address.
 				(<a href="./create2.html" style="color:#a78bfa">CREATE2</a> is the sibling tool for vanity <em>smart-contract</em> addresses, where you grind a salt instead of a key.)
 				Keys are generated with your browser's CSPRNG, each match is re-derived and verified before it's shown, and the export below is an encrypted keystore by default.
 			</span>
@@ -184,8 +184,8 @@
 		<div class="card">
 			<h2>Pattern</h2>
 			<p class="desc">
-				Hex characters only (0–9, a–f). Each extra character is 16× harder.
-				<strong>Mixed case</strong> (e.g. <code>BeeF</code>) matches the EIP-55 checksum — visually distinctive, ~2× harder per letter.
+				Hex characters only (0-9, a-f). Each extra character is 16× harder.
+				<strong>Mixed case</strong> (e.g. <code>BeeF</code>) matches the EIP-55 checksum: visually distinctive, ~2× harder per letter.
 			</p>
 
 			<div class="row2">
@@ -216,7 +216,7 @@
 
 			<div class="cores">
 				<div class="cores-head">
-					<label for="core-count">Compute — CPU cores to use</label>
+					<label for="core-count">Compute: CPU cores to use</label>
 					<span class="cores-val"><b id="core-count-val">4</b> / <span id="core-max">8</span></span>
 				</div>
 				<div class="cores-row">
@@ -240,7 +240,7 @@
 					</div>
 					<div style="text-align:right">
 						<div class="stat"><span id="attempts">0</span></div>
-						<div style="font-size:.75rem;color:#555">attempts · eta <span id="eta">—</span></div>
+						<div style="font-size:.75rem;color:#555">attempts · eta <span id="eta">-</span></div>
 					</div>
 				</div>
 				<div class="scan" id="scan"></div>
@@ -306,7 +306,7 @@
 			return prefix + mid + suffix;
 		}
 		function fmtTime(seconds) {
-			if (!isFinite(seconds)) return '—';
+			if (!isFinite(seconds)) return '-';
 			if (seconds < 1) return '<1s';
 			if (seconds < 60) return `~${Math.round(seconds)}s`;
 			if (seconds < 3600) return `~${Math.round(seconds / 60)}m`;
@@ -391,7 +391,7 @@
 				return;
 			}
 			if (!pOk || !sOk) {
-				$('preview').textContent = `invalid — hex only (0–9, a–f), max ${MAX_PATTERN_LENGTH} chars each`;
+				$('preview').textContent = `invalid: hex only (0-9, a-f), max ${MAX_PATTERN_LENGTH} chars each`;
 				$('est').textContent = '';
 				$('grind').disabled = true;
 				return;
@@ -532,7 +532,7 @@
 					</div>
 
 					<div class="export">
-						<h4>Export — encrypted keystore (recommended)</h4>
+						<h4>Export: encrypted keystore (recommended)</h4>
 						<p class="sub">Password-encrypted JSON (Web3 Secret Storage / keystore V3, scrypt + AES-128-CTR). Import into MetaMask via <em>Import account → JSON File</em>, or Geth/Foundry.</p>
 						<div class="pk-field">
 							<input id="ks-pass" type="password" placeholder="Choose a strong password" autocomplete="new-password" />
@@ -543,7 +543,7 @@
 
 					<div class="export">
 						<h4>Raw private key</h4>
-						<p class="sub">For a quick MetaMask <em>Import account → Private Key</em>. Anyone with this string controls the wallet — never paste it into a website or share it.</p>
+						<p class="sub">For a quick MetaMask <em>Import account → Private Key</em>. Anyone with this string controls the wallet: never paste it into a website or share it.</p>
 						<div class="out-row"><span class="v pk-blur" id="pk-text"></span></div>
 						<div class="actions" style="margin-top:.5rem">
 							<button id="pk-reveal" class="btn" type="button">Reveal</button>
@@ -554,17 +554,17 @@
 
 					<div class="warn">
 						<strong>This page does not store your key.</strong>
-						Download the encrypted keystore or copy the private key before you navigate away — once this tab closes, the key is gone.
+						Download the encrypted keystore or copy the private key before you navigate away: once this tab closes, the key is gone.
 						Anyone with the key (or keystore + password) can spend funds at this address.
 					</div>
 				</div>
 			`;
 
-			// Inject the raw private key as text, not markup — keep the secret
+			// Inject the raw private key as text, not markup: keep the secret
 			// out of any HTML string template entirely.
 			$('pk-text').textContent = result.privateKey;
 
-			// Keystore encryption (scrypt is intentionally slow — show progress).
+			// Keystore encryption (scrypt is intentionally slow: show progress).
 			$('ks-download').addEventListener('click', async () => {
 				const pass = $('ks-pass').value;
 				if (!pass || pass.length < 8) {
@@ -576,7 +576,7 @@
 				$('ks-status').innerHTML = `<div class="ok" id="ks-prog">Encrypting… 0%</div>`;
 				try {
 					// Lazy-load ethers only when the user actually exports a
-					// keystore — the grinder itself runs on lean @noble crypto,
+					// keystore: the grinder itself runs on lean @noble crypto,
 					// so the page never pulls ethers on initial load.
 					const { Wallet } = await import('ethers');
 					const wallet = new Wallet(result.privateKey);
@@ -593,7 +593,7 @@
 					a.click();
 					a.remove();
 					URL.revokeObjectURL(url);
-					$('ks-status').innerHTML = `<div class="ok">Downloaded encrypted keystore. Keep the file <em>and</em> the password safe — neither alone is enough to recover the wallet.</div>`;
+					$('ks-status').innerHTML = `<div class="ok">Downloaded encrypted keystore. Keep the file <em>and</em> the password safe: neither alone is enough to recover the wallet.</div>`;
 				} catch (e) {
 					$('ks-status').innerHTML = `<div class="error">Encryption failed: ${esc(e.message || e)}</div>`;
 				} finally {
@@ -624,7 +624,7 @@
 	</script>
 	<footer class="site-foot">
 		Runs entirely in your browser. No server, no analytics, no key ever leaves this page.
-		Open source on <a href="https://github.com/nirholas/ethereum-wallet-toolkit">GitHub</a> (MIT).
+		Source on <a href="https://github.com/nirholas/ethereum-wallet-toolkit">GitHub</a>. All rights reserved; see the repository LICENSE.
 	</footer>
 </body>
 </html>

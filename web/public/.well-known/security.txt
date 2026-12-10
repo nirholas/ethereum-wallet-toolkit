@@ -1,0 +1,5 @@
+Contact: https://github.com/nirholas/ethereum-wallet-toolkit/security/advisories/new
+Expires: 2027-09-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://nirholas.github.io/ethereum-wallet-toolkit/.well-known/security.txt
+Policy: https://github.com/nirholas/ethereum-wallet-toolkit/blob/main/SECURITY.md

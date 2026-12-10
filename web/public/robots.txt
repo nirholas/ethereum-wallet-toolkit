@@ -1,4 +1,21 @@
+# Search and AI crawlers are welcome. Note: on https://nirholas.github.io this file is
+# served at /ethereum-wallet-toolkit/robots.txt, which crawlers do not read for a project
+# site. They follow the host-root https://nirholas.github.io/robots.txt (allow all).
+# This copy applies to the Cloudflare mirror and to any host that serves the build at its root.
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://nirholas.github.io/ethereum-wallet-toolkit/sitemap.xml
