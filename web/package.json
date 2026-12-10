@@ -7,9 +7,11 @@
   "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/copy-docs.mjs",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:gh-pages": "npm run build && node scripts/deploy-gh-pages.mjs"
   },
   "dependencies": {
     "@noble/curves": "^2.4.0",
@@ -18,7 +20,8 @@
   },
   "devDependencies": {
     "vite": "^8.3.8",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
   },
   "engines": {
     "node": ">=20.19"

@@ -1,0 +1,10 @@
+{
+	// Static-assets Worker: no server code, Cloudflare serves web/dist as is.
+	"name": "ethereum-wallet-toolkit",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page"
+	}
+}

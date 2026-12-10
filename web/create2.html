@@ -2,9 +2,26 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+	<meta name="referrer" content="no-referrer">
+	<link rel="canonical" href="https://ethereum-wallet-toolkit.nirholas.workers.dev/create2">
+	<meta name="theme-color" content="#000000">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Ethereum Wallet Toolkit">
+	<meta property="og:title" content="CREATE2 Vanity Address Grinder">
+	<meta property="og:description" content="Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.">
+	<meta property="og:url" content="https://ethereum-wallet-toolkit.nirholas.workers.dev/create2">
+	<meta property="og:image" content="https://ethereum-wallet-toolkit.nirholas.workers.dev/og.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="CREATE2 Vanity Address Grinder">
+	<meta name="twitter:description" content="Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.">
+	<meta name="twitter:image" content="https://ethereum-wallet-toolkit.nirholas.workers.dev/og.png">
+	<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CREATE2 Vanity Address Grinder", "url": "https://ethereum-wallet-toolkit.nirholas.workers.dev/create2", "description": "Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "codeRepository": "https://github.com/nirholas/ethereum-wallet-toolkit", "license": "https://opensource.org/licenses/MIT"}</script>
 	<title>Ethereum CREATE2 vanity grinder · Ethereum Wallet Toolkit</title>
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="description" content="Grind a vanity Ethereum smart-contract address by searching CREATE2 salts. Runs entirely in your browser — no keys involved, just a salt you feed to your factory.">
+	<meta name="description" content="Find a CREATE2 salt that deploys your contract to a vanity address. Works with any factory: Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet. Runs entirely in your browser.">
 	<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 	<style>
 		* { box-sizing: border-box; }

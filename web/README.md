@@ -1,5 +1,7 @@
 # Web: browser vanity generators
 
+Live at **https://ethereum-wallet-toolkit.nirholas.workers.dev** (mirror: https://nirholas.github.io/ethereum-wallet-toolkit/).
+
 Two static pages that run entirely in the browser. No server, no analytics, no network calls; private keys never leave the tab.
 
 | Page | What it does |
@@ -16,8 +18,10 @@ cd web
 npm install
 npm run dev      # http://localhost:5173
 npm test         # 52 tests: derivation vs ethers, validation, workers, wordlist
-npm run build    # static site in web/dist (relative paths, host anywhere)
+npm run build    # static site in web/dist, with ../docs published at /docs/
 ```
+
+Deploying (Cloudflare Workers and GitHub Pages): see [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
 
 ## Layout
 
