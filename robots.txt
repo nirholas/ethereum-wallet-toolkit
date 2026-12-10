@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ethereum-wallet-toolkit.nirholas.workers.dev/sitemap.xml
+Sitemap: https://nirholas.github.io/ethereum-wallet-toolkit/sitemap.xml
