@@ -1,6 +1,6 @@
 # Ethereum Wallet Toolkit
 
-A collection of Ethereum wallet tools: Python CLI utilities (`eth_toolkit.py`, `wallet.py`, `keystore.py`, `sign.py`, `transaction.py`, `typed_data.py`, `validate.py`, `vanity.py`), five Model Context Protocol (MCP) servers exposing wallet functionality to AI assistants, a fully offline single-file HTML wallet (`offline.html`), and an x402 payment facilitator. See the sections below for each component.
+A collection of Ethereum wallet tools: Python CLI utilities (`eth_toolkit.py`, `wallet.py`, `keystore.py`, `sign.py`, `transaction.py`, `typed_data.py`, `validate.py`, `vanity.py`), five Model Context Protocol (MCP) servers exposing wallet functionality to AI assistants, a fully offline single-file HTML wallet (`offline.html`), browser vanity generators for EVM wallets and CREATE2 contract addresses ([`web/`](web/README.md)), and an x402 payment facilitator. See the sections below for each component.
 
 ## Offline Build - Official Ethereumjs Libraries
 
