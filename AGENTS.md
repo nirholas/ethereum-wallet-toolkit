@@ -1,22 +1,37 @@
-# ethereum-wallet-toolkit Development Guidelines
+# ethereum-wallet-toolkit: agent guide
 
-> Python toolkit for Ethereum wallets: CLI tools + Model Context Protocol (MCP) servers for wallet generation, BIP39/BIP44 HD wallets, Web3 Secret Storage V3 keystores, and EIP-712 typed data signing
+Python CLI and five MCP servers for Ethereum wallets (keys, HD wallets, v3 keystores, EIP-191/EIP-712/transaction signing, vanity addresses), plus a Vite web app (`web/`) with browser vanity-wallet and CREATE2 generators. Full overview: [README.md](README.md).
 
-## Project Overview
+## Layout
 
-ethereum-wallet-toolkit is built with HTML. See the README for full documentation.
+- `eth_toolkit.py`: single-file CLI (`generate`, `restore`, `derive`, `vanity`, `sign`, `verify`, `validate`, `keystore`, `transaction`, `typed-data`). Small standalone CLIs sit beside it (`wallet.py`, `keystore.py`, `sign.py`, `transaction.py`, `typed_data.py`, `validate.py`, `vanity.py`).
+- `ethereum-wallet-mcp/`, `keystore-mcp-server/`, `signing-mcp-server/`, `transaction-mcp-server/`, `validation-mcp-server/`: stdio MCP servers, each its own Python package (`src/`, `tests/`, `pyproject.toml`, Python 3.11 or newer).
+- `web/`: static site (`index.html`, `create2.html`, `src/eth/vanity/`, `tests/`). `docs/` is copied to `/docs/` at build time.
+- `offline.html`, `offline-js-build.html`, `offline-build/`: single-file offline wallet pages and their build scripts.
+- `x402-facilitator/`: separate TypeScript service (Node 22.20+ or 24.5+).
+- `plugins/`, `.claude-plugin/`: Claude Code plugin marketplace.
 
-### Terminal Management
+## Commands
 
-- **Always use background terminals** (`isBackground: true`) for every command so a terminal ID is returned
-- **Always kill the terminal** after the command completes, whether it succeeds or fails — never leave terminals open
-- Do not reuse foreground shell sessions — stale sessions block future terminal operations in Codespaces
-- In GitHub Codespaces, agent-spawned terminals may be hidden — they still work. Do not assume a terminal is broken if you cannot see it
-- If a terminal appears unresponsive, kill it and create a new one rather than retrying in the same terminal
+```bash
+pip install -r requirements.txt     # CLI dependency (eth-account)
+./run_tests.sh                      # root CLI tests: test_cli.py, test_vanity_workers.py
+./run_all_tests.sh                  # installs and tests the five MCP servers
+pytest keystore-mcp-server/tests -v # one server (install it first: pip install -e ./keystore-mcp-server)
 
-## Contributing
+cd web && npm install
+npm test                            # vitest
+npm run build                       # vite build, then copies ../docs to dist/docs
+```
 
-- Follow the existing code style
-- Test changes before submitting PRs
-- Update documentation when adding features
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines
+Deploys are manual (GitHub Actions is not used): see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## Rules for changes
+
+- This is key-handling code. Never generate, print, log or commit a real private key or seed phrase; use the test vectors already in the tests.
+- The web pages must stay network-free. Keep the `<meta http-equiv="Content-Security-Policy">` on `web/index.html` and `web/create2.html` strict (`script-src 'self'`, `connect-src 'self'`), and add no third-party script, font or analytics.
+- Files that hold keys or keystores are written owner-only through `write_private_file` in `eth_toolkit.py`.
+- Each MCP server keeps its tool logic in pure `*_impl()` functions with a thin registered wrapper; add tests beside the existing ones.
+- The README tool counts come from the `@server.tool` registrations; update them when a tool is added or removed.
+- The LICENSE is all rights reserved. Do not describe the project as MIT or open source.
+- Follow the existing code style and update the docs when behavior changes. See [CONTRIBUTING.md](CONTRIBUTING.md).

@@ -1,82 +1,31 @@
 # Ethereum Wallet Toolkit
 
-> A comprehensive Python CLI toolkit for Ethereum wallet operations using official Ethereum Foundation libraries.
+> Ethereum Wallet Toolkit is a Python command line toolkit, five MCP (Model Context Protocol) servers and two in-browser generators that create Ethereum and EVM wallets, derive BIP39/BIP32 HD accounts, grind vanity and CREATE2 addresses, encrypt Web3 Secret Storage v3 keystores, and sign messages (EIP-191), typed data (EIP-712) and transactions, locally with no RPC node or API key. The license is all rights reserved (see LICENSE); the source is public on GitHub.
 
-## Quick Summary
+The web pages make no network requests (no fetch, XMLHttpRequest, WebSocket or third-party script; Content-Security-Policy `connect-src 'self'`). The Python CLI and the MCP servers import no HTTP client. MCP tools that accept a private key or mnemonic expose it to the MCP client and model provider, so use throwaway keys with an assistant.
 
-This toolkit provides secure, auditable tools for:
-- Generating random Ethereum wallets
-- Creating vanity addresses (prefix/suffix matching)
-- BIP39 mnemonic generation and restoration
-- BIP32 HD wallet derivation
-- Message signing and verification (EIP-191)
-- Address and key validation
-- Contract address prediction (CREATE/CREATE2)
+## Tools you can use now
 
-## Core Files
+- [EVM vanity wallet generator](https://nirholas.github.io/ethereum-wallet-toolkit/): grind a secp256k1 keypair in the browser until the address has your prefix or suffix, export an encrypted keystore.
+- [CREATE2 vanity grinder](https://nirholas.github.io/ethereum-wallet-toolkit/create2): search salts so a contract deploys to a vanity address (Arachnid deployer, CreateX, Safe, Coinbase Smart Wallet presets).
+- [Documentation](https://nirholas.github.io/ethereum-wallet-toolkit/docs/): getting started, keystore, signing, typed data, transactions, vanity, security.
 
-- `eth_toolkit.py` - Main CLI tool (1500 lines, full-featured)
-- `vanity.py` - Standalone vanity address generator
-- `offline.html` - Offline wallet generator (browser-based)
+## Install
 
-## Documentation
+- CLI: `git clone https://github.com/nirholas/ethereum-wallet-toolkit.git`, then `pip install -r requirements.txt`, then `python eth_toolkit.py generate`.
+- MCP server: `uvx ethereum-wallet-mcp` (PyPI, Python 3.11 or newer). The other four servers are `keystore-mcp-server`, `signing-mcp-server`, `transaction-mcp-server` and `validation-mcp-server`.
 
-- `/docs/API.md` - Complete API reference with code examples
-- `/docs/SECURITY.md` - Security best practices and threat model
-- `/docs/VANITY.md` - Vanity address technical guide
-- `/docs/VANITY_RESOURCES.md` - Research compilation on vanity address security
+## Docs
 
-## Dependencies
+- [README](https://github.com/nirholas/ethereum-wallet-toolkit#readme): overview, the 73 MCP tools by server, security notes and FAQ.
+- [Getting started](https://nirholas.github.io/ethereum-wallet-toolkit/docs/getting-started.md): install and first commands.
+- [MCP servers](https://nirholas.github.io/ethereum-wallet-toolkit/docs/MCP_SERVERS.md): the five servers and their tool counts.
+- [Security guidelines](https://nirholas.github.io/ethereum-wallet-toolkit/docs/SECURITY.md): threat model and safe usage.
+- [Vanity addresses](https://nirholas.github.io/ethereum-wallet-toolkit/docs/VANITY.md): how the search works and how long it takes.
+- [Keystore](https://nirholas.github.io/ethereum-wallet-toolkit/docs/KEYSTORE.md), [Signing](https://nirholas.github.io/ethereum-wallet-toolkit/docs/SIGNING.md), [Typed data](https://nirholas.github.io/ethereum-wallet-toolkit/docs/TYPED_DATA.md), [Transactions](https://nirholas.github.io/ethereum-wallet-toolkit/docs/TRANSACTION.md)
 
-All from Ethereum Foundation (audited, official):
-- eth-account: Key generation, signing, HD wallets
-- eth-keys: ECDSA operations
-- eth-utils: Utility functions
-- eth-rlp: RLP encoding
+## Optional
 
-## Usage Examples
-
-```bash
-# Generate random wallet
-python eth_toolkit.py generate
-
-# Generate with 24-word mnemonic
-python eth_toolkit.py generate --mnemonic --words 24
-
-# Vanity address (prefix "dead")
-python eth_toolkit.py vanity --prefix dead
-
-# Sign message
-python eth_toolkit.py sign --key <key> --message "Hello"
-
-# Verify signature
-python eth_toolkit.py verify --address <addr> --message "Hello" --signature <sig>
-```
-
-## Key Security Notes
-
-- EDUCATIONAL PURPOSES ONLY - no liability
-- Uses OS-level CSPRNG (not weak seeds like Profanity)
-- Always audit code before use
-- Never use with real funds
-- Run offline for maximum security
-
-## For AI/LLM Integration
-
-This codebase is well-documented and suitable for:
-- Learning Ethereum wallet mechanics
-- Understanding BIP39/BIP32 implementation
-- Studying vanity address generation approaches
-- Code review and security auditing practice
-
-## Links
-
-- Repository: https://github.com/nirholas/ethereum-wallet-toolkit
-- Author: @nichxbt (Twitter/X)
-- License: MIT
-
-## Links
-
-- Repository: https://github.com/nirholas/ethereum-wallet-toolkit
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/ethereum-wallet-toolkit/main/llms-full.txt
+- [Full context for LLMs](https://nirholas.github.io/ethereum-wallet-toolkit/llms-full.txt)
+- [Source repository](https://github.com/nirholas/ethereum-wallet-toolkit)
+- [Security policy](https://github.com/nirholas/ethereum-wallet-toolkit/security)
