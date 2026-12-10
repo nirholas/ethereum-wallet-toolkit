@@ -35,9 +35,10 @@ async function asyncTest(name, fn) {
     }
 }
 
-// Known test vectors
-const TEST_PRIVATE_KEY = '4a1234567890abcdefghijklmnopqrstuvwxyz123412345678900000000000';
-const TEST_ADDRESS = '0x1234123451234567890d91123456789012345678';
+// Known public test vectors (the widely published Hardhat/Anvil development account 0,
+// also used in x402-facilitator/tests). Never holds real funds.
+const TEST_PRIVATE_KEY = '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80';
+const TEST_ADDRESS = '0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266';
 const TEST_MNEMONIC = 'abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about';
 
 console.log('\n--- WALLET GENERATION ---');
@@ -141,7 +142,7 @@ test('Validate address - valid', () => {
 test('Validate address - invalid', () => {
     if (W.validateAddress('0x123')) throw new Error('Short address accepted');
     if (W.validateAddress('not an address')) throw new Error('Invalid format accepted');
-    if (W.validateAddress('0x1234123451234567890d91123456789012345678')) throw new Error('Invalid hex accepted');
+    if (W.validateAddress('0x' + 'g'.repeat(40))) throw new Error('Invalid hex accepted');
 });
 
 test('Validate private key - valid', () => {
@@ -290,14 +291,17 @@ test('Check vanity match - prefix', () => {
 });
 
 test('Check vanity match - suffix', () => {
-    if (!W.checkVanityMatch('0x1234123451234567890d91123456789012345678', { suffix: '7890' })) {
+    if (!W.checkVanityMatch('0x1234123451234567890d91123456789012345678', { suffix: '5678' })) {
         throw new Error('Suffix match failed');
     }
 });
 
 test('Check vanity match - case sensitive', () => {
-    if (!W.checkVanityMatch('0x1234123451234567890d91123456789012345678', { prefix: 'dead', caseSensitive: false })) {
+    if (!W.checkVanityMatch('0xDEADbeef1234567890123456789012345678dEaD', { prefix: 'dead', caseSensitive: false })) {
         throw new Error('Case insensitive match failed');
+    }
+    if (W.checkVanityMatch('0xDEADbeef1234567890123456789012345678dEaD', { prefix: 'dead', caseSensitive: true })) {
+        throw new Error('Case sensitive match should have failed');
     }
 });
 

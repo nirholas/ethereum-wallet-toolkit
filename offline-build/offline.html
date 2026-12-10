@@ -14211,11 +14211,7 @@ ${messageBytes.length}`);
     const salt = getRandomBytesSync(32);
     const iv = getRandomBytesSync(16);
     const uuid = getRandomBytesSync(16);
-    const derivedKey = await scrypt2(
-      utf8ToBytes(password),
-      salt,
-      { N: 262144, r: 8, p: 1, dkLen: 32 }
-    );
+    const derivedKey = await scrypt2(utf8ToBytes(password), salt, 262144, 1, 8, 32);
     const encryptionKey = derivedKey.slice(0, 16);
     const cryptoKey = await crypto.subtle.importKey(
       "raw",
@@ -14240,6 +14236,7 @@ ${messageBytes.length}`);
         ciphertext: bytesToHex(ciphertext),
         cipherparams: { iv: bytesToHex(iv) },
         cipher: "aes-128-ctr",
+        // pq-allow: Web3 Secret Storage v3 (Ethereum keystore) fixes the cipher to aes-128-ctr; any other cipher breaks import into geth, MetaMask and every v3 wallet
         kdf: "scrypt",
         kdfparams: {
           dklen: 32,
@@ -14260,7 +14257,7 @@ ${messageBytes.length}`);
     let derivedKey;
     if (ks.crypto.kdf === "scrypt") {
       const { n, r, p } = ks.crypto.kdfparams;
-      derivedKey = await scrypt2(utf8ToBytes(password), salt, { N: n, r, p, dkLen: 32 });
+      derivedKey = await scrypt2(utf8ToBytes(password), salt, n, p, r, 32);
     } else {
       throw new Error("Unsupported KDF: " + ks.crypto.kdf);
     }
@@ -14523,9 +14520,7 @@ async function runSecurityChecks() {
         const bytes2 = new Uint8Array(32);
         crypto.getRandomValues(bytes1);
         crypto.getRandomValues(bytes2);
-        // Verify they're different (extremely unlikely to be same)
         const same = bytes1.every((b, i) => b === bytes2[i]);
-        // Check for minimum variation (at least 8 different values)
         const unique = new Set(bytes1).size;
         checks.entropy = !same && unique >= 8;
         updateCheck('check-entropy', checks.entropy, checks.entropy ? 'Entropy ✓' : 'Poor Entropy!');
@@ -14533,7 +14528,6 @@ async function runSecurityChecks() {
         updateCheck('check-entropy', false, 'Entropy Error');
     }
     
-    // Calculate file hash (for verification)
     calculateFileHash();
 }
 
@@ -14548,7 +14542,6 @@ function updateCheck(id, pass, text) {
 
 async function calculateFileHash() {
     try {
-        // Get the document HTML
         const html = document.documentElement.outerHTML;
         const encoder = new TextEncoder();
         const data = encoder.encode(html);
@@ -14562,10 +14555,7 @@ async function calculateFileHash() {
     }
 }
 
-// Run security checks on load
 setTimeout(runSecurityChecks, 100);
-
-// Listen for online/offline changes
 window.addEventListener('online', () => updateCheck('check-offline', false, 'ONLINE - Disconnect recommended'));
 window.addEventListener('offline', () => updateCheck('check-offline', true, 'Offline ✓'));
 // ============ END SECURITY VERIFICATION ============
@@ -14609,14 +14599,12 @@ function generateWallet() {
         const verify = document.getElementById('gen-verify').checked;
         
         if (verify) {
-            // Double-derivation: derive address from private key again and compare
             const wallet2 = W.privateKeyToWallet(wallet.privateKey);
             if (wallet.address !== wallet2.address) {
                 throw new Error('CRITICAL: Double-derivation verification failed! Do not use this wallet.');
             }
         }
         
-        // Blur sensitive data by default
         const html = field('Address', wallet.address) + 
             '<div class="result-title">PRIVATE KEY</div>' +
             '<div class="result-value blurred" onclick="this.classList.toggle(\'revealed\')" title="Click to reveal">' + wallet.privateKey + '</div>' +
@@ -14639,7 +14627,6 @@ function importWallet() {
             '<div class="key-warning">⚠ Private key is blurred for security. Click to reveal.</div>' +
             field('Public Key', wallet.publicKey);
         showResult('import-result', html);
-        // Clear input for security
         document.getElementById('import-key').value = '';
     } catch (e) { showResult('import-result', '<div class="error">Error: ' + e.message + '</div>'); }
 }
@@ -14859,7 +14846,8 @@ function startVanity() {
 
 function stopVanity() {
     vanityRunning = false;
-    showResult('vanity-result', 'Stopped');
+    if (vanityResults.length > 0) document.getElementById('vanity-export-btn').disabled = false;
+    showResult('vanity-result', 'Stopped - Found: ' + vanityResults.length);
 }
 
 // Contract Address
@@ -15040,6 +15028,3 @@ function verifyTypedData() {
 </script>
 </body>
 </html>
-
-
-

@@ -228,11 +228,7 @@ export async function encryptKeystore(privateKey, password) {
     const uuid = getRandomBytesSync(16);
     
     // Scrypt key derivation
-    const derivedKey = await scrypt(
-        utf8ToBytes(password),
-        salt,
-        { N: 262144, r: 8, p: 1, dkLen: 32 }
-    );
+    const derivedKey = await scrypt(utf8ToBytes(password), salt, 262144, 1, 8, 32);
     
     // AES-128-CTR encryption
     const encryptionKey = derivedKey.slice(0, 16);
@@ -282,7 +278,7 @@ export async function decryptKeystore(keystore, password) {
     let derivedKey;
     if (ks.crypto.kdf === 'scrypt') {
         const { n, r, p } = ks.crypto.kdfparams;
-        derivedKey = await scrypt(utf8ToBytes(password), salt, { N: n, r, p, dkLen: 32 });
+        derivedKey = await scrypt(utf8ToBytes(password), salt, n, p, r, 32);
     } else {
         throw new Error('Unsupported KDF: ' + ks.crypto.kdf);
     }

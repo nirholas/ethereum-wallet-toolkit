@@ -611,7 +611,7 @@ ${bundledJS}
             if (pw !== confirm) throw new Error('Passwords do not match');
             const ks = await W.encryptKeystore(key, pw);
             const json = JSON.stringify(ks, null, 2);
-            showResult('keystore-encrypt-result', field('Address', '0x' + ks.address) + \`<div class="result-title">Keystore JSON</div><div class="result-value" style="white-space:pre-wrap;font-size:0.7rem;">\${json}</div><button class="btn-small btn-secondary" onclick="copyText(\\\`\${json.replace(/\`/g,'\\\\\\`')}\\\`)">Copy JSON</button>\`);
+            showResult('keystore-encrypt-result', field('Address', '0x' + ks.address) + \`<div class="result-title">Keystore JSON</div><div class="result-value" style="white-space:pre-wrap;font-size:0.7rem;">\${json}</div><button class="btn-small btn-secondary" onclick="copyText(document.getElementById('ks-json').textContent)">Copy JSON</button><pre id="ks-json" style="display:none">\${json}</pre>\`);
         } catch (e) { showResult('keystore-encrypt-result', '<div class="error">Error: ' + e.message + '</div>'); }
     }
 
