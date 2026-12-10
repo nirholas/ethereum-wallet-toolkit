@@ -5,14 +5,9 @@ A collection of Ethereum wallet tools: Python CLI utilities (`eth_toolkit.py`, `
 ## Example 1
 
 ```bash
-# Navigate to this directory
-cd offline-build
-
-# Install dependencies
-npm install
-
-# Build offline1.html
-npm run build
+# Random wallet, then a 24-word BIP39 wallet saved with owner-only permissions
+python eth_toolkit.py generate
+python eth_toolkit.py generate --mnemonic --words 24 --output wallet.json
 ```
 
 ## Example 2

@@ -11,15 +11,15 @@ This repository includes 5 Model Context Protocol (MCP) servers that expose Ethe
 
 ## Overview
 
-| Server | Purpose | Tools | Tests |
-|--------|---------|-------|-------|
-| [ethereum-wallet-mcp](../ethereum-wallet-mcp/) | Wallet generation, HD wallets, mnemonics | 6 | 111 |
-| [keystore-mcp-server](../keystore-mcp-server/) | Encrypted keystore files (Web3 Secret Storage) | 9 | 74 |
-| [signing-mcp-server](../signing-mcp-server/) | Message signing, EIP-191, EIP-712 | 12 | 34 |
-| [transaction-mcp-server](../transaction-mcp-server/) | Transaction building, encoding, signing | 15 | 65 |
-| [validation-mcp-server](../validation-mcp-server/) | Address/key validation, checksums, hashing | 15 | 64 |
+| Server | Purpose | Tools |
+|--------|---------|-------|
+| [ethereum-wallet-mcp](../ethereum-wallet-mcp/) | Wallet generation, HD wallets, mnemonics, vanity addresses, EIP-191 and EIP-712 signing | 18 |
+| [keystore-mcp-server](../keystore-mcp-server/) | Encrypted keystore files (Web3 Secret Storage) | 9 |
+| [signing-mcp-server](../signing-mcp-server/) | Message signing, EIP-191, EIP-712, signature utilities | 14 |
+| [transaction-mcp-server](../transaction-mcp-server/) | Transaction building, encoding, decoding, signing | 17 |
+| [validation-mcp-server](../validation-mcp-server/) | Address/key validation, checksums, hashing, selectors | 15 |
 
-**Total: 57 tools, 348 tests**
+**Total: 73 tools.** The exact tool names for each server are listed in the [README](../README.md#server-details).
 
 ## Quick Start
 
@@ -200,24 +200,23 @@ Each tool has:
 
 ## Security Considerations
 
-- **No network calls** - All operations are offline
+- **No network calls from the Python code** - the servers import no HTTP client or socket module and need no RPC node
 - **No key storage** - Keys are passed through, never persisted
-- **Auditable** - All code uses official Ethereum Foundation libraries
-- **Test coverage** - 348 tests across all servers
+- **Keys pass through the model** - a tool that takes or returns a private key or mnemonic exposes it to your MCP client and model provider, so use throwaway keys with an assistant
+- **Auditable** - cryptography comes from `eth-account`, `eth-keys`, `eth-utils` and `mnemonic`, not hand-rolled primitives
 
-⚠️ **Warning**: These tools handle sensitive cryptographic material. Review the code and understand the implications before using with real assets.
+Warning: these tools handle sensitive cryptographic material. Review the code and understand the implications before using with real assets.
 
 ## Dependencies
 
-All servers use official Ethereum Foundation libraries:
+The servers build on these libraries:
 
 - `eth-account` - Key generation, signing
 - `eth-keys` - ECDSA operations  
 - `eth-utils` - Utility functions
-- `eth-rlp` - RLP encoding
 - `mnemonic` - BIP39 implementation
 - `mcp` - Model Context Protocol SDK
 
 ## License
 
-MIT License - See [LICENSE](../LICENSE)
+All rights reserved. See [LICENSE](../LICENSE)

@@ -1,61 +1,30 @@
-# Offline Build - Official Ethereumjs Libraries
+# Offline build
 
-This directory contains the build system to create `offline1.html` using **official ethereumjs libraries**.
+Source for the single-file, air-gap-ready wallet page that bundles the official ethereumjs libraries with esbuild. Everything is inlined into one HTML file, so the result needs no network.
 
-## Libraries Used
+## What is in this directory
 
-All libraries are from the official Ethereum ecosystem:
+| File | Role |
+|------|------|
+| `src/wallet.js` | Browser wallet logic: keys, BIP39/BIP32, EIP-191, EIP-712, v3 keystores, legacy and EIP-1559 transactions. |
+| `build.js` | esbuild bundle plus an HTML template (minified), writes `offline1.html` one directory up. |
+| `build-simple.js` | Same bundle injected into `template.html` (not minified), writes `offline1.html` one directory up. |
+| `template.html`, `test-wallet.js` | The page template and a Node smoke test of the wallet module. |
+| `offline.html` | A previously built copy of the bundled page, committed for reference. A near-identical copy lives at the repository root as `offline-js-build.html`. |
 
-- `@ethereumjs/tx` - Transaction signing (legacy + EIP-1559)
-- `@ethereumjs/util` - Utilities (address validation, checksums, etc.)
-- `@ethereumjs/rlp` - RLP encoding
-- `@ethereumjs/wallet` - Wallet utilities
-- `ethereum-cryptography` - Official cryptographic primitives (secp256k1, keccak256)
-- `@scure/bip39` - BIP39 mnemonic (used by ethereumjs)
-- `@scure/bip32` - BIP32 HD derivation (used by ethereumjs)
+The repository root also has `offline.html`, a separate single-file page that does not use this build.
 
-## Build Instructions
+## Libraries
 
-```bash
-# Navigate to this directory
-cd offline-build
+`src/wallet.js` imports these packages, so a build needs them installed next to the scripts:
 
-# Install dependencies
-npm install
+- `@ethereumjs/tx`, `@ethereumjs/common`, `@ethereumjs/rlp`, `@ethereumjs/util`
+- `ethereum-cryptography` (secp256k1, keccak256, scrypt, random)
+- `@scure/bip39`, `@scure/bip32`
+- `esbuild` (build tool)
 
-# Build offline1.html
-npm run build
-```
+No `package.json` is checked in here, so there is no `npm run build` script yet: install those packages in this directory and run `node build.js`. That path has not been re-verified since the dependency manifest was removed.
 
-The output file `offline1.html` will be created in the parent directory.
+## Offline behaviour
 
-## What Gets Bundled
-
-The build process uses `esbuild` to:
-1. Bundle all ethereumjs libraries and their dependencies
-2. Minify the code for smaller file size
-3. Inline everything into a single HTML file
-
-Typical bundle size: ~400-600 KB (varies by version)
-
-## Features
-
-All features match the CLI tool:
-
-- **Wallet Generation** - Random keypair generation
-- **Mnemonic Support** - Create/restore BIP39 mnemonics, derive accounts
-- **Vanity Addresses** - All vanity options (prefix, suffix, regex, etc.)
-- **Message Signing** - EIP-191 personal_sign
-- **Signature Verification** - Recover signer from signature
-- **Validation** - Address and key validation
-- **Keystore** - V3 keystore encrypt/decrypt (PBKDF2)
-- **Transactions** - Sign legacy and EIP-1559 transactions offline
-- **EIP-712** - Typed data signing and verification
-
-## Security
-
-- The generated HTML file is completely self-contained
-- No external network requests
-- Can be saved and used on an air-gapped machine
-- Uses official, audited Ethereum libraries
-
+The committed pages contain no `fetch`, `XMLHttpRequest`, WebSocket, external script or external stylesheet, so they run from a file on an air-gapped machine. Transactions are signed locally from fields you type; nothing is broadcast.

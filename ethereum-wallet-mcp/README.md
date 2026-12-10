@@ -201,7 +201,7 @@ Generate an address matching a vanity pattern.
 
 ## License
 
-MIT License
+All rights reserved. See the [LICENSE](../LICENSE) file in the repository root.
 
 ## Contributing
 

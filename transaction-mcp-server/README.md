@@ -160,4 +160,4 @@ transaction-mcp-server
 
 ## License
 
-MIT
+All rights reserved. See the [LICENSE](../LICENSE) file in the repository root.

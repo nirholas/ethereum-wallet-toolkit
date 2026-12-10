@@ -88,4 +88,4 @@ selector = await encode_function_selector("transfer(address,uint256)")
 
 ## License
 
-MIT
+All rights reserved. See the [LICENSE](../LICENSE) file in the repository root.

@@ -139,4 +139,4 @@ pytest tests/ -v
 
 ## License
 
-MIT License
+All rights reserved. See the [LICENSE](../LICENSE) file in the repository root.

@@ -1,73 +1,55 @@
 # Ethereum Wallet Toolkit
 
-A collection of Ethereum wallet tools: Python CLI utilities (`eth_toolkit.py`, `wallet.py`, `keystore.py`, `sign.py`, `transaction.py`, `typed_data.py`, `validate.py`, `vanity.py`), five Model Context Protocol (MCP) servers exposing wallet functionality to AI assistants, a fully offline single-file HTML wallet (`offline.html`), browser vanity generators for EVM wallets and CREATE2 contract addresses ([`web/`](web/README.md)), and an x402 payment facilitator. See the sections below for each component.
+Ethereum Wallet Toolkit is a Python command line toolkit, five MCP (Model Context Protocol) servers and two in-browser generators that create Ethereum and EVM wallets, derive BIP39/BIP32 HD accounts, grind vanity and CREATE2 addresses, encrypt Web3 Secret Storage v3 keystores, and sign messages (EIP-191), typed data (EIP-712) and transactions, all locally with no RPC node or API key.
 
-## Offline Build - Official Ethereumjs Libraries
+**Try it in the browser:** https://nirholas.github.io/ethereum-wallet-toolkit/ (EVM vanity wallet generator, [CREATE2 vanity grinder](https://nirholas.github.io/ethereum-wallet-toolkit/create2) and [docs](https://nirholas.github.io/ethereum-wallet-toolkit/docs/)). The pages make no network requests; see the [FAQ](#faq).
 
-This directory contains the build system to create `offline1.html` using **official ethereumjs libraries**.
+## Quick start
 
-## Libraries Used
-
-All libraries are from the official Ethereum ecosystem:
-
-- `@ethereumjs/tx` - Transaction signing (legacy + EIP-1559) 
-- `@ethereumjs/util` - Utilities (address validation, checksums, etc.)
-- `@ethereumjs/rlp` - RLP encoding
-- `@ethereumjs/wallet` - Wallet utilities
-- `ethereum-cryptography` - Official cryptographic primitives (secp256k1, keccak256)
-- `@scure/bip39` - BIP39 mnemonic (used by ethereumjs)
-- `@scure/bip32` - BIP32 HD derivation (used by ethereumjs)
-
-## Build Instructions
+CLI (Python 3.11 or newer recommended; the MCP servers require 3.11):
 
 ```bash
-# Navigate to this directory
-cd offline-build
+git clone https://github.com/nirholas/ethereum-wallet-toolkit.git
+cd ethereum-wallet-toolkit
+pip install -r requirements.txt
 
-# Install dependencies
-npm install
-
-# Build offline1.html
-npm run build
+python eth_toolkit.py generate                      # random wallet
+python eth_toolkit.py generate --mnemonic --words 24
+python eth_toolkit.py vanity --prefix dead --threads 4
+python eth_toolkit.py sign --key 0x... --message "Hello"
 ```
 
-The output file `offline1.html` will be created in the parent directory.
+MCP server for Claude Desktop, Claude Code, Cursor and other MCP clients (each server is a PyPI package at version 1.0.0):
 
-## What Gets Bundled
+```bash
+uvx ethereum-wallet-mcp          # or: pip install ethereum-wallet-mcp
+```
 
-The build process uses `esbuild` to:
-1. Bundle all ethereumjs libraries and their dependencies
-2. Minify the code for smaller file size
-3. Inline everything into a single HTML file
+```json
+{
+  "mcpServers": {
+    "ethereum-wallet": { "command": "uvx", "args": ["ethereum-wallet-mcp"] }
+  }
+}
+```
 
-Typical bundle size: ~400-600 KB (varies by version)
+The repository is also a Claude Code plugin marketplace (`.claude-plugin/marketplace.json`) that starts the same server.
 
-## Features
+## What is in the repository
 
-All features match the CLI tool:
+| Component | What it is |
+|-----------|------------|
+| `eth_toolkit.py` | Single-file CLI: generate, restore, derive, vanity, sign, verify, validate, keystore, transaction, typed-data. `wallet.py`, `keystore.py`, `sign.py`, `transaction.py`, `typed_data.py`, `validate.py` and `vanity.py` are smaller standalone CLIs for one job each. |
+| MCP servers | Five stdio servers, listed in the [overview table](#overview), 73 tools in total. |
+| [`web/`](web/README.md) | Vite app deployed as the site: browser EVM vanity wallet generator and CREATE2 vanity grinder. Keys are generated with the browser CSPRNG and never leave the tab. |
+| `offline.html`, `offline-js-build.html` | Single-file wallet pages that run from disk. Neither contains a `fetch`, `XMLHttpRequest`, WebSocket or external script, so they work air-gapped. See [`offline-build/`](offline-build/README.md). |
+| [`x402-facilitator/`](x402-facilitator/README.md) | A separate TypeScript HTTP service that verifies and settles x402 USDC payments. It is the only networked component and is unrelated to wallet generation. |
 
-- **Wallet Generation** - Random keypair generation
-- **Mnemonic Support** - Create/restore BIP39 mnemonics, derive accounts
-- **Vanity Addresses** - All vanity options (prefix, suffix, regex, etc.)
-- **Message Signing** - EIP-191 personal_sign
-- **Signature Verification** - Recover signer from signature
-- **Validation** - Address and key validation
-- **Keystore** - V3 keystore encrypt/decrypt (PBKDF2)
-- **Transactions** - Sign legacy and EIP-1559 transactions offline
-- **EIP-712** - Typed data signing and verification
-
-## Security
-
-- The generated HTML file is completely self-contained
-- No external network requests
-- Can be saved and used on an air-gapped machine
-- Uses official, audited Ethereum libraries
-
-# MCP Servers
+## MCP Servers
 
 This repository includes 5 Model Context Protocol (MCP) servers that expose Ethereum wallet functionality to AI assistants like Claude.
 
-## Documentation
+### Documentation
 
 Website (vanity wallet generator, CREATE2 grinder, docs): **https://nirholas.github.io/ethereum-wallet-toolkit/** (deployment steps in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md))
 
@@ -76,23 +58,21 @@ Website (vanity wallet generator, CREATE2 grinder, docs): **https://nirholas.git
 - **[Integration Guide](docs/INTEGRATION.md)** - Setting up with Claude Desktop and other tools
 - **[Workflows & Recipes](docs/WORKFLOWS.md)** - Common workflows combining multiple servers
 
-## Overview
+### Overview
 
-| Server | Purpose | Tools | Tests |
-|--------|---------|-------|-------|
-| [ethereum-wallet-mcp](./ethereum-wallet-mcp/) | Wallet generation, HD wallets, mnemonics | 6 | 111 |
-| [keystore-mcp-server](./keystore-mcp-server/) | Encrypted keystore files (Web3 Secret Storage) | 9 | 74 |
-| [signing-mcp-server](./signing-mcp-server/) | Message signing, EIP-191, EIP-712 | 12 | 34 |
-| [transaction-mcp-server](./transaction-mcp-server/) | Transaction building, encoding, signing | 15 | 65 |
-| [validation-mcp-server](./validation-mcp-server/) | Address/key validation, checksums, hashing | 15 | 64 |
+| Server | Purpose | Tools |
+|--------|---------|-------|
+| [ethereum-wallet-mcp](./ethereum-wallet-mcp/) | Wallet generation, HD wallets, mnemonics, vanity addresses, EIP-191 and EIP-712 signing | 18 |
+| [keystore-mcp-server](./keystore-mcp-server/) | Encrypted keystore files (Web3 Secret Storage) | 9 |
+| [signing-mcp-server](./signing-mcp-server/) | Message signing, EIP-191, EIP-712, signature utilities | 14 |
+| [transaction-mcp-server](./transaction-mcp-server/) | Transaction building, encoding, decoding, signing | 17 |
+| [validation-mcp-server](./validation-mcp-server/) | Address/key validation, checksums, hashing, selectors | 15 |
 
-**Total: 57 tools, 348 tests**
-
-## Quick Start
+**Total: 73 tools** (counted from the `@server.tool` registrations in each package's `src/`).
 
 ### Installation
 
-Each server is a standalone Python package:
+Each server is a standalone Python package, published on PyPI under its own name (`pip install keystore-mcp-server`, and so on). To install from this checkout:
 
 ```bash
 # Install all servers
@@ -131,99 +111,69 @@ Add to your `claude_desktop_config.json`:
 
 ## Server Details
 
+Tool names below are the ones each server registers (`tools/list`).
+
 ### ethereum-wallet-mcp
 
-**Wallet Generation & HD Wallets**
+**Wallet generation, HD wallets, EIP-191 and EIP-712 signing**
 
 Tools:
-- `generate_wallet` - Random Ethereum wallet
-- `generate_wallet_with_mnemonic` - BIP39 mnemonic wallet
-- `restore_wallet_from_mnemonic` - Restore from seed phrase
-- `restore_wallet_from_private_key` - Restore from private key
-- `derive_multiple_accounts` - HD wallet derivation
-- `generate_vanity_address` - Custom prefix/suffix addresses
+- `generate_wallet`, `generate_wallet_with_mnemonic`: new random wallet, or one with a BIP39 mnemonic
+- `restore_wallet_from_mnemonic`, `restore_wallet_from_private_key`: restore an existing wallet
+- `derive_multiple_accounts`: batch HD derivation from one mnemonic
+- `generate_vanity_address`: prefix/suffix search
+- `sign_message`, `sign_message_hex`, `verify_message`, `recover_signer`: EIP-191 `personal_sign`
+- `sign_hash`: raw 32-byte hash signing
+- `decompose_signature`, `compose_signature`: split and join v, r, s
+- `sign_typed_data`, `verify_typed_data`, `recover_typed_data_signer`, `hash_typed_data`, `generate_typed_data_template`: EIP-712
 
-Resources:
-- `wallet://documentation/bip39` - BIP39 spec
-- `wallet://documentation/derivation-paths` - HD paths
-- `wallet://wordlist/{language}` - BIP39 wordlists
+Resources: `wallet://documentation/bip39`, `wallet://documentation/derivation-paths`, `wallet://wordlist/{language}`, `signing://documentation/eip191`, `signing://documentation/eip712`, `signing://templates/{permit,permit2,order,delegation,mail}`, `signing://examples/signatures`
 
 ### keystore-mcp-server
 
-**Encrypted Keystore Files (Web3 Secret Storage)**
+**Encrypted keystore files (Web3 Secret Storage v3)**
 
 Tools:
-- `encrypt_keystore` - Create encrypted keystore from private key
-- `decrypt_keystore` - Decrypt keystore to get private key
-- `change_keystore_password` - Re-encrypt with new password
-- `validate_keystore` - Verify keystore structure
-- `get_keystore_address` - Extract address without decryption
-- `generate_encrypted_wallet` - Create new wallet as keystore
-- `read_keystore_file` - Read keystore from filesystem
-- `write_keystore_file` - Save keystore to filesystem
+- `encrypt_keystore`, `decrypt_keystore`, `change_keystore_password`
+- `validate_keystore`, `get_keystore_info` (metadata without decrypting)
+- `save_keystore_file`, `load_keystore_file`, `keystore_to_private_key_file`
+- `batch_encrypt_keystores`
 
-Supports:
-- scrypt and pbkdf2 key derivation
-- AES-128-CTR encryption
-- UUID and version validation
+Supports scrypt and PBKDF2 key derivation and AES-128-CTR encryption, as the v3 format specifies.
 
 ### signing-mcp-server
 
-**Message & Data Signing**
+**Message and data signing**
 
 Tools:
-- `sign_message` - EIP-191 personal_sign
-- `verify_message` - Verify signed message
-- `hash_message` - Create message hash
-- `sign_typed_data` - EIP-712 structured data
-- `verify_typed_data` - Verify typed data signature
-- `encode_typed_data` - Encode without signing
-- `recover_signer` - Recover address from signature
+- `sign_message`, `sign_message_hex`, `verify_message`, `recover_signer`: EIP-191 `personal_sign`
+- `sign_typed_data`, `verify_typed_data`, `recover_typed_data_signer`, `hash_typed_data`, `get_typed_data_template`: EIP-712
+- `sign_hash`: raw hash signing (requires an explicit acknowledgement argument)
+- `compose_signature`, `decompose_signature`, `normalize_signature`, `validate_signature_format`
 
 ### transaction-mcp-server
 
-**Transaction Building & Signing**
+**Transaction building, encoding and signing**
 
 Tools:
-- `build_transaction` - Create unsigned transaction
-- `sign_transaction` - Sign with private key
-- `decode_transaction` - Parse raw transaction
-- `encode_transaction` - RLP encode transaction
-- `estimate_gas` - Calculate gas requirements
-- `calculate_transaction_hash` - Pre-signing hash
-- `build_eip1559_transaction` - Type 2 transactions
-- `build_legacy_transaction` - Type 0 transactions
-- `build_access_list_transaction` - Type 1 transactions
-- `serialize_transaction` - Convert to wire format
-- `parse_transaction_input` - Decode calldata
-- `validate_transaction` - Check transaction validity
+- `build_transaction`, `validate_transaction`, `compare_transactions`
+- `sign_transaction`, `sign_transaction_object`, `recover_transaction_signer`
+- `decode_raw_transaction`, `analyze_transaction`, `decode_calldata`
+- `encode_transfer`, `encode_approve`, `encode_transfer_from`, `encode_function_call` (ERC-20 and arbitrary calls)
+- `convert_gas_units`, `estimate_transaction_cost`, `get_gas_estimate`, `calculate_gas_for_data`
 
 ### validation-mcp-server
 
-**Validation & Cryptographic Utilities**
+**Validation and cryptographic utilities**
 
 Tools:
-- `validate_address` - EIP-55 checksum validation
-- `validate_private_key` - Key range checking
-- `to_checksum_address` - Convert to checksummed
-- `derive_address_from_private_key` - Key → address
-- `derive_address_from_public_key` - Pubkey → address
-- `validate_signature` - Check v, r, s values
-- `validate_hex_data` - Hex string validation
-- `compare_addresses` - Address equality
-- `batch_validate_addresses` - Bulk validation
-- `generate_vanity_check` - Pattern matching
-- `keccak256_hash` - Compute Keccak-256
-- `encode_function_selector` - Signature → selector
-- `decode_function_selector` - Lookup selectors
-- `validate_ens_name` - ENS format validation
-- `calculate_storage_slot` - Storage slot computation
+- `validate_address`, `batch_validate_addresses`, `compare_addresses`, `to_checksum_address` (EIP-55)
+- `validate_private_key`, `derive_address_from_private_key`, `derive_address_from_public_key`
+- `validate_signature`, `validate_hex_data`, `validate_ens_name` (format only, no resolution)
+- `keccak256_hash`, `encode_function_selector`, `decode_function_selector`
+- `calculate_storage_slot`, `generate_vanity_check`
 
-Resources:
-- `validation://eip55-specification` - EIP-55 docs
-- `validation://secp256k1-constants` - Curve params
-- `validation://function-selectors-db` - 500+ selectors
-- `validation://address-patterns` - Known patterns
+Resources: `validation://eip55-specification`, `validation://secp256k1-constants`, `validation://function-selectors-db`, `validation://address-patterns`, `validation://known-weak-keys`
 
 ## Testing
 
@@ -267,23 +217,60 @@ Each tool has:
 
 ## Security Considerations
 
-- **No network calls** - All operations are offline
-- **No key storage** - Keys are passed through, never persisted
-- **Auditable** - All code uses official Ethereum Foundation libraries
-- **Test coverage** - 348 tests across all servers
+- **No network calls from the Python code.** The CLIs and the five MCP servers import no HTTP client or socket module, and need no RPC node. `ethereum-wallet-mcp` and the others work without internet.
+- **No key storage.** Keys are passed through, never persisted by the servers. The CLI writes generated keys and keystores only where you tell it to (`--output`), with owner-only permissions.
+- **Keys pass through the model when you use MCP.** A tool that takes or returns a private key or mnemonic exposes it to your MCP client and the model provider. Use throwaway keys with an assistant, and use the CLI, `offline.html` or a hardware wallet for anything of value.
+- **Auditable.** Cryptography comes from `eth-account`, `eth-keys`, `eth-utils` and `mnemonic` (Python) and `@noble/curves` and `@noble/hashes` (the web app), not hand-rolled primitives.
+- **Hosted HTTP endpoint is different.** The "Live HTTP Deployment" section near the end of this file is a separate third-party gateway with price and address-format tools only. It has none of the key, keystore or signing tools, so never send it a key.
 
-⚠️ **Warning**: These tools handle sensitive cryptographic material. Review the code and understand the implications before using with real assets.
+Warning: these tools handle sensitive cryptographic material. Review the code and understand the implications before using it with real assets.
 
 ## Dependencies
 
-All servers use official Ethereum Foundation libraries:
-
-- `eth-account` - Key generation, signing
-- `eth-keys` - ECDSA operations  
-- `eth-utils` - Utility functions
-- `eth-rlp` - RLP encoding
+- `eth-account` - key generation, signing, keystores
+- `eth-keys` - ECDSA operations
+- `eth-utils` - utility functions
 - `mnemonic` - BIP39 implementation
-- `mcp` - Model Context Protocol SDK
+- `mcp` - Model Context Protocol SDK (MCP servers only)
+- `pydantic` - tool input validation (some MCP servers)
+
+## FAQ
+
+### What is Ethereum Wallet Toolkit?
+
+A Python CLI plus five MCP servers and two browser pages for the offline parts of Ethereum wallet work: generating keys and HD wallets, vanity and CREATE2 address search, v3 keystores, and EIP-191, EIP-712 and transaction signing.
+
+### Is it free? Does it need an API key?
+
+There is no pricing, account or API key in the code, and nothing calls an RPC node. The source is public, but the [LICENSE](LICENSE) reserves all rights: ask the owner before copying, modifying or redistributing it.
+
+### Does the website send my private key anywhere?
+
+No code path in `web/src` or the two pages sends data off the page: there is no `fetch`, `XMLHttpRequest`, WebSocket or beacon call, the page sets a Content-Security-Policy of `connect-src 'self'` with no third-party script, font or analytics origin, and key generation uses the browser CSPRNG in Web Workers. You can confirm it in your browser's network tab. As with any key generator, only trust a page you have read or built yourself, and use a fresh machine for high-value keys.
+
+### Does `offline.html` work with no internet?
+
+Yes. `offline.html` and `offline-js-build.html` are single files with no external script, stylesheet or network call, so you can save them and open them on an air-gapped machine.
+
+### How do I add it to Claude Code, Claude Desktop or Cursor?
+
+Run the server with `uvx ethereum-wallet-mcp` over stdio, using the JSON in [Quick start](#quick-start). For Claude Code you can also add this repository as a plugin marketplace. The four other servers install the same way (`uvx keystore-mcp-server`, `uvx signing-mcp-server`, `uvx transaction-mcp-server`, `uvx validation-mcp-server`).
+
+### Is it safe to use with real funds?
+
+The code is provided as is, without warranty, for learning, auditing and generating keys you verify yourself. For meaningful balances, use a hardware wallet, and never paste a private key into an AI chat.
+
+### How is it different from ethers, viem or MetaMask?
+
+Those are wallet and RPC libraries and apps. This toolkit does not talk to the chain at all: it gives you command line, MCP and browser tools for generating, encrypting and signing offline, plus vanity and CREATE2 search.
+
+### Which chains does it support?
+
+Addresses and signatures are standard secp256k1/EIP-55 and work on every EVM chain. Transactions take a chain ID you supply, and the CREATE2 grinder has factory presets (Arachnid deterministic deployer, CreateX, Safe, Coinbase Smart Wallet).
+
+### How long does a vanity address take?
+
+Each extra hex character multiplies the expected work by 16, and matching EIP-55 mixed case roughly doubles it again per letter. The web pages and the `vanity` command show an estimate before you start.
 
 ## License
 
@@ -1989,7 +1976,7 @@ python eth_toolkit.py generate --mnemonic --output wallet.json
 
 The open-source vanity address generator "Profanity" contained a critical flaw that led to **$160 million in losses** for Wintermute and other victims.
 
-**Root Cause**: Profanity used `mt19937` pseudo-random number generator with only a 4-byte seed. Since Ethereum private keys are 32 bytes, this reduced the keyspace from 2^256 to 2^32 possible keys—easily brute-forceable.
+**Root Cause**: Profanity used `mt19937` pseudo-random number generator with only a 4-byte seed. Since Ethereum private keys are 32 bytes, this reduced the keyspace from 2^256 to 2^32 possible keys, which is easily brute-forceable.
 
 **How Attackers Exploited It**:
 1. Generated all possible starting private keys (fits in <2TB storage)
@@ -2904,9 +2891,9 @@ Contributions welcome! Please read the contributing guidelines and submit pull r
 
 ---
 
-## 🌐 Live HTTP Deployment
+## Live HTTP Deployment
 
-**Ethereum Wallet Toolkit** is deployed and accessible over HTTP via [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http) transport — no local installation required.
+A hosted gateway at modelcontextprotocol.name serves a small, read-only tool set under this repository's name over [MCP Streamable HTTP](https://modelcontextprotocol.io/specification/2025-03-26/basic/transports#streamable-http), no local installation required. It is a different, third-party-hosted service from the Python servers above: it exposes only the three tools below (checked with `tools/list` on 2026-12-10), has no wallet, keystore or signing tools, and must never be sent a private key or mnemonic.
 
 **Endpoint:**
 ```

@@ -162,4 +162,4 @@ The server includes templates for common typed data structures:
 
 ## License
 
-MIT
+All rights reserved. See the [LICENSE](../LICENSE) file in the repository root.
