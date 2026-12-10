@@ -4,10 +4,10 @@ The public site is one static build of [`web/`](../web/README.md): the EVM vanit
 
 | Host | URL | How it is served |
 |------|-----|------------------|
-| Cloudflare Workers (canonical) | https://ethereum-wallet-toolkit.nirholas.workers.dev | Static-assets Worker `ethereum-wallet-toolkit`, config in `web/wrangler.jsonc`, headers in `web/public/_headers` |
-| GitHub Pages (mirror) | https://nirholas.github.io/ethereum-wallet-toolkit/ | `gh-pages` branch, root folder, no Jekyll |
+| GitHub Pages (canonical) | https://nirholas.github.io/ethereum-wallet-toolkit/ | `gh-pages` branch, root folder, no Jekyll |
+| Cloudflare Workers (mirror) | https://ethereum-wallet-toolkit.nirholas.workers.dev | Static-assets Worker `ethereum-wallet-toolkit`, config in `web/wrangler.jsonc`, headers in `web/public/_headers` |
 
-Both pages set a strict Content-Security-Policy in a `<meta>` tag (`script-src 'self'`, no third-party origins), so the policy holds on GitHub Pages too, which cannot send custom headers. Canonical links point at the Cloudflare URL.
+Both pages set a strict Content-Security-Policy in a `<meta>` tag (`script-src 'self'`, no third-party origins), so the policy holds on GitHub Pages too, which cannot send custom headers. Canonical links, the sitemap and social tags point at the GitHub Pages URL.
 
 ## Build
 
@@ -20,11 +20,11 @@ npm run build      # vite build, then scripts/copy-docs.mjs copies ../docs to di
 
 ## Deploy
 
-Export `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then from `web/`:
+From `web/` (the Cloudflare mirror also needs `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` exported):
 
 ```bash
-npm run deploy             # build + wrangler deploy (Cloudflare)
-npm run deploy:gh-pages    # build + push dist to the gh-pages branch (GitHub Pages)
+npm run deploy:gh-pages    # build + push dist to the gh-pages branch (GitHub Pages, canonical)
+npm run deploy             # build + wrangler deploy (Cloudflare mirror)
 ```
 
 Deploys are manual. GitHub Actions is not used for this site.
@@ -33,7 +33,7 @@ Deploys are manual. GitHub Actions is not used for this site.
 
 ```bash
 for u in / /create2 /docs/ /og.png /nope; do
-  curl -s -o /dev/null -w "$u %{http_code}\n" https://ethereum-wallet-toolkit.nirholas.workers.dev$u
+  curl -s -o /dev/null -w "$u %{http_code}\n" https://nirholas.github.io/ethereum-wallet-toolkit$u
 done   # 200 200 200 200 404
 ```
 

@@ -1,6 +1,6 @@
 # Web: browser vanity generators
 
-Live at **https://ethereum-wallet-toolkit.nirholas.workers.dev** (mirror: https://nirholas.github.io/ethereum-wallet-toolkit/).
+Live at **https://nirholas.github.io/ethereum-wallet-toolkit/** (mirror: https://ethereum-wallet-toolkit.nirholas.workers.dev).
 
 Two static pages that run entirely in the browser. No server, no analytics, no network calls; private keys never leave the tab.
 
