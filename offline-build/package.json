@@ -13,7 +13,7 @@
     "node": ">=18"
   },
   "dependencies": {
-    "@ethereumjs/common": "4.4.0",
+    "@ethereumjs/common": "10.1.3",
     "@ethereumjs/rlp": "5.0.2",
     "@ethereumjs/tx": "5.4.0",
     "@ethereumjs/util": "9.1.0",
