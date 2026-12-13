@@ -39,7 +39,7 @@
   "dependencies": {
     "@hono/node-server": "^2.1.11",
     "@hono/zod-validator": "^0.9.1",
-    "hono": "^4.13.16",
+    "hono": "^5.0.0",
     "lru-cache": "^11.5.4",
     "viem": "^2.58.10",
     "zod": "^4.6.7"
