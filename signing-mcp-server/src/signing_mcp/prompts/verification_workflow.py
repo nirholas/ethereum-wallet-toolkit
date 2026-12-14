@@ -7,7 +7,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_verification_prompts(server: MCPServer) -> None:
     """Register signature verification workflow prompts."""
-    
+
     @server.prompt()
     async def verify_signature_workflow() -> str:
         """
@@ -50,7 +50,7 @@ Expected: 0xABC...
 
 What would you like to verify?
 """
-    
+
     @server.prompt()
     async def debug_signature_workflow() -> str:
         """
@@ -96,7 +96,7 @@ Possible causes:
 
 Let me help you debug!
 """
-    
+
     @server.prompt()
     async def signature_analysis_workflow() -> str:
         """

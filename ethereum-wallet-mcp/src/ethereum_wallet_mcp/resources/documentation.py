@@ -3,7 +3,7 @@ Documentation Resources for Ethereum Wallet MCP Server
 
 This module implements MCP resources providing documentation:
 - BIP39 standard documentation
-- HD derivation path documentation  
+- HD derivation path documentation
 - BIP39 wordlists by language
 
 Resources provide static content that can be read by MCP clients.
@@ -14,70 +14,78 @@ from mcp.types import Resource, TextContent
 
 # BIP39 wordlists - English only included inline, others loaded dynamically
 SUPPORTED_LANGUAGES = [
-    "english", "spanish", "french", "italian",
-    "japanese", "korean", "chinese_simplified", "chinese_traditional",
-    "czech", "portuguese"
+    "english",
+    "spanish",
+    "french",
+    "italian",
+    "japanese",
+    "korean",
+    "chinese_simplified",
+    "chinese_traditional",
+    "czech",
+    "portuguese",
 ]
 
 
 def register_documentation_resources(server: MCPServer) -> None:
     """
     Register all documentation resources with the MCP server.
-    
+
     Args:
         server: MCP Server instance to register resources with
     """
-    
+
     @server.resource("wallet://documentation/bip39")
     async def get_bip39_documentation() -> str:
         """
         Resource providing BIP39 standard documentation.
-        
+
         Returns comprehensive documentation about the BIP39 mnemonic
         standard used for wallet seed phrases.
         """
         return BIP39_DOCUMENTATION
-    
+
     @server.resource("wallet://documentation/derivation-paths")
     async def get_derivation_paths_documentation() -> str:
         """
         Resource providing HD derivation path documentation.
-        
+
         Returns documentation about BIP44 standard paths and
         Ethereum-specific derivation conventions.
         """
         return DERIVATION_PATHS_DOCUMENTATION
-    
+
     @server.resource("wallet://wordlist/{language}")
     async def get_wordlist(language: str) -> str:
         """
         Resource providing BIP39 wordlists by language.
-        
+
         Args:
             language: Language code (english, spanish, french, etc.)
-            
+
         Returns:
             Complete BIP39 wordlist for the specified language
         """
         language = language.lower().strip()
-        
+
         if language not in SUPPORTED_LANGUAGES:
             return f"Error: Unsupported language '{language}'. Supported: {', '.join(SUPPORTED_LANGUAGES)}"
-        
+
         try:
             from mnemonic import Mnemonic
+
             mnemo = Mnemonic(language)
             words = mnemo.wordlist
-            
+
             header = f"# BIP39 Wordlist: {language.title()}\n\n"
             header += f"Total words: {len(words)}\n\n"
             header += "---\n\n"
-            
+
             # Format as numbered list
             word_list = "\n".join(f"{i+1}. {word}" for i, word in enumerate(words))
-            
+
             return header + word_list
-            
+
         except Exception as e:
             return f"Error loading wordlist for '{language}': {str(e)}"
 

@@ -14,7 +14,6 @@ reference and learning purposes.
 from mcp.server.mcpserver import MCPServer
 from mcp.types import Resource
 
-
 # ============================================================================
 # Documentation Content
 # ============================================================================
@@ -558,6 +557,7 @@ These should be rejected:
 # Templates
 # ============================================================================
 
+
 def get_template(template_type: str) -> str:
     """Get a JSON template for the specified type."""
     templates = {
@@ -601,7 +601,6 @@ def get_template(template_type: str) -> str:
 # 5. Set spender to the address you're approving
 # 6. Set value to the amount in wei (or max uint256 for unlimited)
 # 7. Set deadline to a future Unix timestamp""",
-
         "permit2": """{
   "types": {
     "EIP712Domain": [
@@ -646,7 +645,6 @@ def get_template(template_type: str) -> str:
 # 4. Set details.expiration for when the approval expires
 # 5. Set spender to the protocol using your tokens
 # 6. Set sigDeadline for when this signature expires""",
-
         "order": """{
   "types": {
     "EIP712Domain": [
@@ -691,7 +689,6 @@ def get_template(template_type: str) -> str:
 # 3. taker is 0x0 for any taker, or specific address
 # 4. Set token addresses and amounts
 # 5. salt should be a random number for uniqueness""",
-
         "delegation": """{
   "types": {
     "EIP712Domain": [
@@ -725,7 +722,6 @@ def get_template(template_type: str) -> str:
 # 2. delegatee is who receives your voting power
 # 3. nonce from the contract (usually 0 for first delegation)
 # 4. expiry is when the delegation signature expires""",
-
         "mail": """{
   "types": {
     "EIP712Domain": [
@@ -764,9 +760,9 @@ def get_template(template_type: str) -> str:
   }
 }
 
-# This is the classic EIP-712 example demonstrating nested types."""
+# This is the classic EIP-712 example demonstrating nested types.""",
     }
-    
+
     return templates.get(template_type, f"Unknown template type: {template_type}")
 
 
@@ -774,19 +770,20 @@ def get_template(template_type: str) -> str:
 # Resource Registration
 # ============================================================================
 
+
 def register_signing_resources(server: MCPServer) -> None:
     """
     Register all signing-related resources with the MCP server.
-    
+
     Args:
         server: MCP Server instance to register resources with
     """
-    
+
     @server.resource("signing://documentation/eip191")
     async def get_eip191_documentation() -> str:
         """
         EIP-191 Signed Data Standard documentation.
-        
+
         Returns comprehensive documentation about:
         - What EIP-191 is and why it exists
         - personal_sign format explanation
@@ -796,12 +793,12 @@ def register_signing_resources(server: MCPServer) -> None:
         - Common pitfalls
         """
         return EIP191_DOCUMENTATION
-    
+
     @server.resource("signing://documentation/eip712")
     async def get_eip712_documentation() -> str:
         """
         EIP-712 Typed Structured Data documentation.
-        
+
         Returns comprehensive documentation about:
         - Purpose of EIP-712
         - Type system explanation
@@ -812,53 +809,53 @@ def register_signing_resources(server: MCPServer) -> None:
         - Implementation examples
         """
         return EIP712_DOCUMENTATION
-    
+
     @server.resource("signing://templates/permit")
     async def get_permit_template() -> str:
         """
         EIP-712 Permit template for ERC-20 gasless approvals (EIP-2612).
         """
         return get_template("permit")
-    
+
     @server.resource("signing://templates/permit2")
     async def get_permit2_template() -> str:
         """
         EIP-712 Permit2 template for Uniswap universal approvals.
         """
         return get_template("permit2")
-    
+
     @server.resource("signing://templates/order")
     async def get_order_template() -> str:
         """
         EIP-712 Order template for DEX limit orders.
         """
         return get_template("order")
-    
+
     @server.resource("signing://templates/delegation")
     async def get_delegation_template() -> str:
         """
         EIP-712 Delegation template for voting power delegation.
         """
         return get_template("delegation")
-    
+
     @server.resource("signing://templates/mail")
     async def get_mail_template() -> str:
         """
         EIP-712 Mail template (classic example from the spec).
         """
         return get_template("mail")
-    
+
     @server.resource("signing://examples/signatures")
     async def get_signature_examples() -> str:
         """
         Example signatures for testing and verification.
-        
+
         Returns known test vectors:
         - Test private key
         - Test messages
         - Expected signatures
         - Expected recovered addresses
-        
+
         For testing signature implementation correctness.
         """
         return SIGNATURE_EXAMPLES

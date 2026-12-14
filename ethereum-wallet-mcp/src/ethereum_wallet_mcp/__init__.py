@@ -8,6 +8,6 @@ HD wallet operations, and related cryptographic functionality.
 __version__ = "1.0.0"
 __author__ = "Ethereum Wallet MCP"
 
-from .server import main, create_server
+from .server import create_server, main
 
 __all__ = ["main", "create_server", "__version__"]

@@ -6,7 +6,6 @@ Documentation about Ethereum chain IDs.
 
 from mcp.server.mcpserver import MCPServer
 
-
 CHAIN_IDS_CONTENT = """
 # Ethereum Chain IDs
 
@@ -110,7 +109,7 @@ Example:
 
 def register_chain_resources(server: MCPServer) -> None:
     """Register chain ID documentation resources."""
-    
+
     @server.resource("transaction://chains/ids")
     async def get_chain_ids() -> str:
         """

@@ -25,8 +25,7 @@ from .prompts.permit_workflow import register_permit_prompts
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger("signing-mcp-server")
 
@@ -34,37 +33,39 @@ logger = logging.getLogger("signing-mcp-server")
 def create_server() -> MCPServer:
     """
     Create and configure the MCP server with all tools, prompts, and resources.
-    
+
     Returns:
         MCPServer: Configured MCP server instance
     """
     server = MCPServer("signing-mcp-server")
-    
+
     # Register tools
     register_message_signing_tools(server)
     register_typed_data_tools(server)
     register_signature_utils(server)
     register_hash_signing_tools(server)
-    
+
     # Register resources
     register_eip191_resources(server)
     register_eip712_resources(server)
     register_signature_format_resources(server)
     register_template_resources(server)
-    
+
     # Register prompts
     register_message_prompts(server)
     register_typed_data_prompts(server)
     register_verification_prompts(server)
     register_permit_prompts(server)
-    
+
     logger.info("Signing MCP Server initialized")
     logger.info("Tools: sign_message, sign_message_hex, verify_message, recover_signer")
-    logger.info("Tools: sign_typed_data, verify_typed_data, recover_typed_data_signer, hash_typed_data")
+    logger.info(
+        "Tools: sign_typed_data, verify_typed_data, recover_typed_data_signer, hash_typed_data"
+    )
     logger.info("Tools: decompose_signature, compose_signature, normalize_signature, sign_hash")
     logger.info("Resources: EIP-191, EIP-712, signature formats, typed data templates")
     logger.info("Prompts: message workflow, typed data workflow, verification, permit signing")
-    
+
     return server
 
 

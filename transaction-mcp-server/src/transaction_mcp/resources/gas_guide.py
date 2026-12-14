@@ -6,7 +6,6 @@ Documentation about gas mechanics in Ethereum.
 
 from mcp.server.mcpserver import MCPServer
 
-
 GAS_GUIDE_CONTENT = """
 # Ethereum Gas Guide
 
@@ -190,14 +189,14 @@ cost_eth = gas_used * gas_price_gwei * 1e-9
 
 def register_gas_resources(server: MCPServer) -> None:
     """Register gas documentation resources."""
-    
+
     @server.resource("transaction://gas/guide")
     async def get_gas_guide() -> str:
         """
         Comprehensive guide to Ethereum gas mechanics.
         """
         return GAS_GUIDE_CONTENT
-    
+
     @server.resource("transaction://gas/estimation")
     async def get_gas_estimation() -> str:
         """

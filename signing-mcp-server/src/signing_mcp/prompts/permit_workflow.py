@@ -7,7 +7,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_permit_prompts(server: MCPServer) -> None:
     """Register permit-specific workflow prompts."""
-    
+
     @server.prompt()
     async def permit_signing_workflow() -> str:
         """
@@ -61,7 +61,7 @@ Chain: 1 (mainnet)
 
 Ready to sign a permit? Give me the details!
 """
-    
+
     @server.prompt()
     async def permit2_signing_workflow() -> str:
         """
@@ -117,7 +117,7 @@ SigDeadline: 30 minutes from now
 
 What would you like to approve?
 """
-    
+
     @server.prompt()
     async def dex_order_signing_workflow() -> str:
         """

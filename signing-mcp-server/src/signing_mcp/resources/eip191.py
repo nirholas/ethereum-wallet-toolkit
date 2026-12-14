@@ -6,7 +6,6 @@ Provides documentation on EIP-191 signed data standard.
 
 from mcp.server.mcpserver import MCPServer
 
-
 EIP191_SPECIFICATION = """
 # EIP-191: Signed Data Standard
 
@@ -96,16 +95,16 @@ https://eips.ethereum.org/EIPS/eip-191
 
 def register_eip191_resources(server: MCPServer) -> None:
     """Register EIP-191 specification resources."""
-    
+
     @server.resource("eip191://specification")
     async def get_eip191_specification() -> str:
         """
         Get the EIP-191 signed data standard specification.
-        
+
         Covers personal_sign format, prefix structure, and security properties.
         """
         return EIP191_SPECIFICATION
-    
+
     @server.resource("eip191://personal-sign")
     async def get_personal_sign_format() -> str:
         """

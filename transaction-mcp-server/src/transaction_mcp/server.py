@@ -26,8 +26,7 @@ from .prompts.gas_workflow import register_gas_prompts
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger("transaction-mcp-server")
 
@@ -35,36 +34,36 @@ logger = logging.getLogger("transaction-mcp-server")
 def create_server() -> MCPServer:
     """
     Create and configure the MCP server with all tools, prompts, and resources.
-    
+
     Returns:
         MCPServer: Configured MCP server instance
     """
     server = MCPServer("transaction-mcp-server")
-    
+
     # Register tools
     register_building_tools(server)
     register_signing_tools(server)
     register_decoding_tools(server)
     register_gas_tools(server)
     register_encoding_tools(server)
-    
+
     # Register resources
     register_transaction_types_resources(server)
     register_gas_resources(server)
     register_chain_resources(server)
     register_eip1559_resources(server)
-    
+
     # Register prompts
     register_transfer_prompts(server)
     register_token_prompts(server)
     register_decode_prompts(server)
     register_gas_prompts(server)
-    
+
     logger.info("Transaction MCP Server initialized")
     logger.info("Tools: build, sign, decode, gas utilities, data encoding")
     logger.info("Resources: transaction types, gas guide, chain IDs, EIP-1559")
     logger.info("Prompts: transfer, token, decode, gas optimization")
-    
+
     return server
 
 

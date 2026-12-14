@@ -9,7 +9,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_token_prompts(server: MCPServer) -> None:
     """Register token workflow prompts."""
-    
+
     @server.prompt()
     async def erc20_transfer_guide() -> str:
         """
@@ -84,7 +84,7 @@ Same as ETH transfer - sign with private key.
 ⚠️ 'to' in transaction is the TOKEN contract
 ⚠️ Recipient is encoded in the data field
 """
-    
+
     @server.prompt()
     async def erc20_approval_guide() -> str:
         """
@@ -168,7 +168,7 @@ encode_approve(spender, 0)
 | Uniswap V2 Router | 0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D |
 | Uniswap V3 Router | 0xE592427A0AEce92De3Edee1F18E0157C05861564 |
 """
-    
+
     @server.prompt()
     async def token_operations_workflow() -> str:
         """

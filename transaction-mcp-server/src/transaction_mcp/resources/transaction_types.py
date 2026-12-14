@@ -6,7 +6,6 @@ Documentation about Ethereum transaction types.
 
 from mcp.server.mcpserver import MCPServer
 
-
 TRANSACTION_TYPES_CONTENT = """
 # Ethereum Transaction Types
 
@@ -147,7 +146,7 @@ totalCost = effectiveGasPrice * gasUsed
 
 def register_transaction_types_resources(server: MCPServer) -> None:
     """Register transaction types documentation resources."""
-    
+
     @server.resource("transaction://types/overview")
     async def get_transaction_types() -> str:
         """

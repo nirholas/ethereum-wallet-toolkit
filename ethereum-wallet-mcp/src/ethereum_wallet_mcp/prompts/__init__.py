@@ -4,8 +4,8 @@ Prompts package for Ethereum Wallet MCP Server.
 This package contains MCP prompt templates for guided wallet operations.
 """
 
-from .wallet_prompts import register_wallet_prompts
 from .signing_prompts import register_signing_prompts
+from .wallet_prompts import register_wallet_prompts
 
 __all__ = [
     "register_wallet_prompts",

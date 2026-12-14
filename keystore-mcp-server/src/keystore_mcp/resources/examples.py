@@ -10,16 +10,16 @@ from mcp.server.mcpserver import MCPServer
 
 def register_example_resources(server: MCPServer) -> None:
     """Register example resources with the MCP server."""
-    
+
     @server.resource("keystore://examples/{example_type}")
     async def get_keystore_examples(example_type: str) -> str:
         """
         Example keystores for testing and reference.
-        
+
         Types: scrypt, pbkdf2, legacy, invalid
         """
         example_type = example_type.lower()
-        
+
         if example_type == "scrypt":
             return SCRYPT_EXAMPLE
         elif example_type == "pbkdf2":

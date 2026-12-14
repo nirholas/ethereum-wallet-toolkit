@@ -9,14 +9,14 @@ from mcp.server.mcpserver import MCPServer
 
 def register_recovery_prompts(server: MCPServer) -> None:
     """Register recovery and security prompts with the MCP server."""
-    
+
     @server.prompt("keystore_recovery")
     async def keystore_recovery() -> str:
         """
         Guide for recovering access to keystores.
         """
         return KEYSTORE_RECOVERY_PROMPT
-    
+
     @server.prompt("security_audit")
     async def security_audit() -> str:
         """

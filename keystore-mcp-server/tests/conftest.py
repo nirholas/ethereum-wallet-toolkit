@@ -3,24 +3,23 @@
 Pytest configuration and fixtures for keystore tests.
 """
 
+import json
 import os
 import sys
-import json
 import tempfile
-import pytest
-from pathlib import Path
 import uuid
+from pathlib import Path
+
+import pytest
 
 # Add src to path for imports
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
 
 @pytest.fixture
 def sample_private_key():
     """Return a sample private key for testing."""
-    return bytes.fromhex(
-        "4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318"
-    )
+    return bytes.fromhex("4c0883a69102937d6231471b5dbb6204fe5129617082792ae468d01a3f362318")
 
 
 @pytest.fixture
@@ -68,9 +67,7 @@ def sample_keystore():
         "address": "742d35cc6634c0532925a3b844bc9e7595f8fe00",
         "crypto": {
             "ciphertext": "5318b4d5bcd28de64ee5559e671353e16f075ecae9f99c7a79a38af5f869aa46",
-            "cipherparams": {
-                "iv": "6087dab2f9fdbbfaddc31a909735c1e6"
-            },
+            "cipherparams": {"iv": "6087dab2f9fdbbfaddc31a909735c1e6"},
             "cipher": "aes-128-ctr",
             "kdf": "scrypt",
             "kdfparams": {
@@ -78,10 +75,10 @@ def sample_keystore():
                 "r": 8,
                 "p": 1,
                 "dklen": 32,
-                "salt": "ab0c7876052600dd703518d6fc3fe8984592145b591fc8fb5c6d43190334ba19"
+                "salt": "ab0c7876052600dd703518d6fc3fe8984592145b591fc8fb5c6d43190334ba19",
             },
-            "mac": "517ead924a9d0dc3124507e3393d175ce3ff7c1e96529c6c555ce9e51205e9b2"
-        }
+            "mac": "517ead924a9d0dc3124507e3393d175ce3ff7c1e96529c6c555ce9e51205e9b2",
+        },
     }
 
 
@@ -94,19 +91,17 @@ def sample_pbkdf2_keystore():
         "address": "008aeeda4d805471df9b2a5b0f38a0c3bcba786b",
         "crypto": {
             "ciphertext": "d172bf743a674da9cdad04534d56926ef8358534d458fffccd4e6ad2fbde479c",
-            "cipherparams": {
-                "iv": "83dbcc02d8ccb40e466191a123791e0e"
-            },
+            "cipherparams": {"iv": "83dbcc02d8ccb40e466191a123791e0e"},
             "cipher": "aes-128-ctr",
             "kdf": "pbkdf2",
             "kdfparams": {
                 "c": 10000,  # Lower for testing speed
                 "prf": "hmac-sha256",
                 "dklen": 32,
-                "salt": "ae3cd4e7013836a3df6bd7241b12db061dbe2c6785853cce422d148a624ce0bd"
+                "salt": "ae3cd4e7013836a3df6bd7241b12db061dbe2c6785853cce422d148a624ce0bd",
             },
-            "mac": "517ead924a9d0dc3124507e3393d175ce3ff7c1e96529c6c555ce9e51205e9b2"
-        }
+            "mac": "517ead924a9d0dc3124507e3393d175ce3ff7c1e96529c6c555ce9e51205e9b2",
+        },
     }
 
 
@@ -116,7 +111,7 @@ def invalid_keystore_missing_version():
     return {
         "id": str(uuid.uuid4()),
         "address": "742d35cc6634c0532925a3b844bc9e7595f8fe00",
-        "crypto": {}
+        "crypto": {},
     }
 
 
@@ -127,7 +122,7 @@ def invalid_keystore_wrong_version():
         "version": 2,
         "id": str(uuid.uuid4()),
         "address": "742d35cc6634c0532925a3b844bc9e7595f8fe00",
-        "crypto": {}
+        "crypto": {},
     }
 
 
@@ -142,7 +137,7 @@ def temp_directory():
 def temp_keystore_file(temp_directory, sample_keystore):
     """Create a temporary keystore file."""
     filepath = os.path.join(temp_directory, "test_keystore.json")
-    with open(filepath, 'w') as f:
+    with open(filepath, "w") as f:
         json.dump(sample_keystore, f, indent=2)
     return filepath
 
@@ -151,17 +146,8 @@ def temp_keystore_file(temp_directory, sample_keystore):
 def kdf_test_params():
     """Return KDF parameters optimized for fast testing."""
     return {
-        "scrypt": {
-            "n": 16384,  # 2^14, fast for testing
-            "r": 8,
-            "p": 1,
-            "dklen": 32
-        },
-        "pbkdf2": {
-            "c": 10000,  # Fast for testing
-            "prf": "hmac-sha256",
-            "dklen": 32
-        }
+        "scrypt": {"n": 16384, "r": 8, "p": 1, "dklen": 32},  # 2^14, fast for testing
+        "pbkdf2": {"c": 10000, "prf": "hmac-sha256", "dklen": 32},  # Fast for testing
     }
 
 
@@ -171,9 +157,7 @@ def pytest_configure(config):
     config.addinivalue_line(
         "markers", "slow: marks tests as slow (deselect with '-m \"not slow\"')"
     )
-    config.addinivalue_line(
-        "markers", "integration: marks tests as integration tests"
-    )
+    config.addinivalue_line("markers", "integration: marks tests as integration tests")
 
 
 # Skip slow tests by default in CI

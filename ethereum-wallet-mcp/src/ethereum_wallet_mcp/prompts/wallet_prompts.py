@@ -11,41 +11,41 @@ with embedded security best practices.
 """
 
 from mcp.server.mcpserver import MCPServer
-from mcp.types import Prompt, PromptMessage, TextContent, PromptArgument
+from mcp.types import Prompt, PromptArgument, PromptMessage, TextContent
 
 
 def register_wallet_prompts(server: MCPServer) -> None:
     """
     Register all wallet-related prompts with the MCP server.
-    
+
     Args:
         server: MCP Server instance to register prompts with
     """
-    
+
     @server.prompt()
     async def create_secure_wallet(use_case: str = "personal") -> list[PromptMessage]:
         """
         A guided prompt for creating a new secure wallet with best practices.
-        
+
         This prompt provides step-by-step guidance for creating a new Ethereum
         wallet tailored to the user's specific use case, including security
         recommendations and next steps.
-        
+
         Args:
             use_case: The intended use for the wallet. Options:
                 - "personal": General personal use
                 - "business": Business/organizational use
                 - "development": Development/testing
                 - "cold_storage": Long-term secure storage
-        
+
         Returns:
             List of prompt messages guiding the wallet creation process
         """
         use_case = use_case.lower().strip()
-        
+
         # Customize recommendations based on use case
         recommendations = _get_use_case_recommendations(use_case)
-        
+
         template = f"""# Secure Ethereum Wallet Creation Guide
 
 ## Your Use Case: {use_case.title()}
@@ -102,37 +102,28 @@ I'll help you create a secure Ethereum wallet optimized for {use_case} use.
 
 Would you like me to proceed with generating your wallet now?
 """
-        
-        return [
-            PromptMessage(
-                role="user",
-                content=TextContent(
-                    type="text",
-                    text=template
-                )
-            )
-        ]
-    
-    
+
+        return [PromptMessage(role="user", content=TextContent(type="text", text=template))]
+
     @server.prompt()
     async def backup_wallet_guide(backup_type: str = "mnemonic") -> list[PromptMessage]:
         """
         A guided prompt for properly backing up a wallet.
-        
+
         Provides comprehensive step-by-step instructions for securely backing
         up an Ethereum wallet using various methods.
-        
+
         Args:
             backup_type: Type of backup to create. Options:
                 - "mnemonic": Backup using seed phrase
                 - "keystore": Backup using encrypted keystore file
                 - "paper": Physical paper wallet backup
-        
+
         Returns:
             List of prompt messages with backup instructions
         """
         backup_type = backup_type.lower().strip()
-        
+
         if backup_type == "mnemonic":
             template = """# Mnemonic Seed Phrase Backup Guide
 
@@ -209,7 +200,7 @@ display your existing mnemonic from your wallet software.
 
 Would you like guidance on generating a new mnemonic now?
 """
-        
+
         elif backup_type == "keystore":
             template = """# Keystore File Backup Guide
 
@@ -286,7 +277,7 @@ Use the keystore tools to create an encrypted keystore file from your private ke
 
 Would you like help creating a keystore file now?
 """
-        
+
         elif backup_type == "paper":
             template = """# Paper Wallet Backup Guide
 
@@ -371,7 +362,7 @@ Consider these more secure options:
 
 Would you like help with an alternative backup method?
 """
-        
+
         else:
             template = f"""# Wallet Backup Guide
 
@@ -387,37 +378,28 @@ Please specify one of these backup types to get detailed instructions.
 
 Example: "Help me backup my wallet using mnemonic"
 """
-        
-        return [
-            PromptMessage(
-                role="user",
-                content=TextContent(
-                    type="text",
-                    text=template
-                )
-            )
-        ]
-    
-    
+
+        return [PromptMessage(role="user", content=TextContent(type="text", text=template))]
+
     @server.prompt()
     async def recover_wallet_help(recovery_method: str = "mnemonic") -> list[PromptMessage]:
         """
         A guided prompt for wallet recovery assistance.
-        
+
         Provides step-by-step guidance for recovering access to an Ethereum
         wallet using various recovery methods.
-        
+
         Args:
             recovery_method: Method to use for recovery. Options:
                 - "mnemonic": Recover from seed phrase
                 - "private_key": Recover from private key
                 - "keystore": Recover from keystore file
-        
+
         Returns:
             List of prompt messages with recovery instructions
         """
         recovery_method = recovery_method.lower().strip()
-        
+
         if recovery_method == "mnemonic":
             template = """# Wallet Recovery from Mnemonic Seed Phrase
 
@@ -508,7 +490,7 @@ After recovery, verify:
 
 Would you like to proceed with recovery? I can use the `restore_wallet_from_mnemonic` tool to help.
 """
-        
+
         elif recovery_method == "private_key":
             template = """# Wallet Recovery from Private Key
 
@@ -607,7 +589,7 @@ Unlike mnemonic recovery:
 
 Would you like to proceed with private key recovery?
 """
-        
+
         elif recovery_method == "keystore":
             template = """# Wallet Recovery from Keystore File
 
@@ -729,7 +711,7 @@ Steps:
 
 Would you like to proceed with keystore recovery?
 """
-        
+
         else:
             template = f"""# Wallet Recovery Help
 
@@ -745,25 +727,17 @@ Please specify one of these recovery methods to get detailed instructions.
 
 Example: "Help me recover my wallet using mnemonic"
 """
-        
-        return [
-            PromptMessage(
-                role="user",
-                content=TextContent(
-                    type="text",
-                    text=template
-                )
-            )
-        ]
+
+        return [PromptMessage(role="user", content=TextContent(type="text", text=template))]
 
 
 def _get_use_case_recommendations(use_case: str) -> dict:
     """
     Get customized recommendations based on use case.
-    
+
     Args:
         use_case: The wallet use case
-        
+
     Returns:
         Dictionary of recommendations for the use case
     """
@@ -822,7 +796,7 @@ This provides 256 bits of entropy, making it extremely secure against brute-forc
 3. Verify backup by restoring on another device
 4. Consider hardware wallet for larger amounts
 5. Learn about gas fees and transaction confirmation
-"""
+""",
         },
         "business": {
             "wallet_type": """
@@ -896,7 +870,7 @@ Each signer wallet should be:
 6. Obtain appropriate insurance
 7. Train all key holders
 8. Schedule regular security reviews
-"""
+""",
         },
         "development": {
             "wallet_type": """
@@ -963,7 +937,7 @@ For development wallets:
 4. Implement and test wallet functions
 5. Write comprehensive tests
 6. Set up CI/CD with test accounts
-"""
+""",
         },
         "cold_storage": {
             "wallet_type": """
@@ -1047,9 +1021,9 @@ Important:
 6. Fund with small test amount
 7. Document address for inheritance
 8. Set calendar reminder for annual verification
-"""
-        }
+""",
+        },
     }
-    
+
     # Return recommendations for the specified use case, or personal as default
     return recommendations.get(use_case, recommendations["personal"])

@@ -9,14 +9,14 @@ from mcp.server.mcpserver import MCPServer
 
 def register_migration_prompts(server: MCPServer) -> None:
     """Register migration prompts with the MCP server."""
-    
+
     @server.prompt("keystore_migration")
     async def keystore_migration() -> str:
         """
         Guide for migrating keystores between formats and parameters.
         """
         return KEYSTORE_MIGRATION_PROMPT
-    
+
     @server.prompt("wallet_software_migration")
     async def wallet_software_migration() -> str:
         """

@@ -9,14 +9,14 @@ from mcp.server.mcpserver import MCPServer
 
 def register_backup_prompts(server: MCPServer) -> None:
     """Register backup prompts with the MCP server."""
-    
+
     @server.prompt("secure_wallet_backup")
     async def secure_wallet_backup() -> str:
         """
         Step-by-step guide for creating secure keystore backups.
         """
         return SECURE_WALLET_BACKUP_PROMPT
-    
+
     @server.prompt("verify_backup_integrity")
     async def verify_backup_integrity() -> str:
         """

@@ -7,7 +7,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_typed_data_prompts(server: MCPServer) -> None:
     """Register typed data workflow prompts."""
-    
+
     @server.prompt()
     async def typed_data_workflow() -> str:
         """
@@ -56,7 +56,7 @@ I'll help you sign structured data using EIP-712, the standard for human-readabl
 
 What would you like to sign? I can help you build the typed data or use an existing structure.
 """
-    
+
     @server.prompt()
     async def hash_typed_data_workflow() -> str:
         """

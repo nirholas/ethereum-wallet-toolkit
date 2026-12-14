@@ -12,38 +12,36 @@ with embedded security best practices.
 
 import time
 from typing import Optional
+
 from mcp.server.mcpserver import MCPServer
-from mcp.types import Prompt, PromptMessage, TextContent, PromptArgument
+from mcp.types import Prompt, PromptArgument, PromptMessage, TextContent
 
 
 def register_signing_prompts(server: MCPServer) -> None:
     """
     Register all signing-related prompts with the MCP server.
-    
+
     Args:
         server: MCP Server instance to register prompts with
     """
-    
+
     @server.prompt()
     async def sign_permit(
-        token_address: str = "",
-        spender: str = "",
-        amount: str = "",
-        deadline: str = "1day"
+        token_address: str = "", spender: str = "", amount: str = "", deadline: str = "1day"
     ) -> list[PromptMessage]:
         """
         Guided prompt for creating an ERC-20 permit signature.
-        
+
         This prompt helps users create EIP-2612 permit signatures for gasless
         token approvals. It guides through building the typed data structure
         and explains how to use the resulting signature.
-        
+
         Args:
             token_address: ERC-20 token contract address (e.g., USDC)
             spender: Address being approved to spend tokens
             amount: Amount to approve (in wei or with decimals notation)
             deadline: Unix timestamp or relative time ("1hour", "1day", "1week")
-        
+
         Returns:
             List of prompt messages guiding the permit creation process
         """
@@ -51,7 +49,7 @@ def register_signing_prompts(server: MCPServer) -> None:
         current_time = int(time.time())
         deadline_value = ""
         deadline_explanation = ""
-        
+
         if deadline.lower() in ("1hour", "1 hour"):
             deadline_value = str(current_time + 3600)
             deadline_explanation = "1 hour from now"
@@ -65,13 +63,15 @@ def register_signing_prompts(server: MCPServer) -> None:
             deadline_value = str(current_time + 2592000)
             deadline_explanation = "1 month from now"
         elif deadline.lower() == "max":
-            deadline_value = "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+            deadline_value = (
+                "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+            )
             deadline_explanation = "maximum (never expires)"
         else:
             # Assume it's a timestamp
             deadline_value = deadline
             deadline_explanation = f"Unix timestamp {deadline}"
-        
+
         template = f"""# ERC-20 Permit Signature Guide
 
 ## What is a Permit?
@@ -218,39 +218,28 @@ router.swapWithPermit(
 
 Need help? Use `generate_typed_data_template("permit")` for a fillable template.
 """
-        
-        return [
-            PromptMessage(
-                role="user",
-                content=TextContent(
-                    type="text",
-                    text=template
-                )
-            )
-        ]
-    
-    
+
+        return [PromptMessage(role="user", content=TextContent(type="text", text=template))]
+
     @server.prompt()
-    async def verify_signature_guide(
-        signature_type: str = "personal"
-    ) -> list[PromptMessage]:
+    async def verify_signature_guide(signature_type: str = "personal") -> list[PromptMessage]:
         """
         Guided prompt for verifying any type of Ethereum signature.
-        
+
         This prompt helps users understand and verify different types of
         signatures, including personal messages and typed data.
-        
+
         Args:
             signature_type: Type of signature to verify:
                 - "personal": EIP-191 personal_sign message
                 - "typed_data": EIP-712 typed structured data
                 - "transaction": Transaction signature
-        
+
         Returns:
             List of prompt messages guiding the verification process
         """
         sig_type = signature_type.lower().strip()
-        
+
         if sig_type == "typed_data":
             guide = """# EIP-712 Typed Data Signature Verification Guide
 
@@ -545,45 +534,33 @@ else:
 - `recover_signer` - Get signer without expected address
 - `decompose_signature` - Break down signature components
 """
-        
-        return [
-            PromptMessage(
-                role="user",
-                content=TextContent(
-                    type="text",
-                    text=guide
-                )
-            )
-        ]
-    
-    
+
+        return [PromptMessage(role="user", content=TextContent(type="text", text=guide))]
+
     @server.prompt()
-    async def explain_signature(
-        signature: str = "",
-        context: str = ""
-    ) -> list[PromptMessage]:
+    async def explain_signature(signature: str = "", context: str = "") -> list[PromptMessage]:
         """
         Guided prompt to explain what a signature represents.
-        
+
         This prompt helps users understand the components of an Ethereum
         signature and what it might represent.
-        
+
         Args:
             signature: The signature to analyze (65-byte hex)
             context: Optional context about what was signed
-        
+
         Returns:
             List of prompt messages explaining the signature
         """
         # Analyze signature if provided
         sig_analysis = ""
         if signature:
-            sig = signature[2:] if signature.startswith('0x') else signature
+            sig = signature[2:] if signature.startswith("0x") else signature
             if len(sig) == 130:
                 r = sig[0:64]
                 s = sig[64:128]
                 v = int(sig[128:130], 16)
-                
+
                 # Interpret v value
                 v_interpretation = ""
                 if v in (27, 28):
@@ -595,7 +572,7 @@ else:
                     v_interpretation = f"EIP-155 format (chainId: {chain_id})"
                 else:
                     v_interpretation = "Unusual value"
-                
+
                 sig_analysis = f"""
 ## Your Signature Analysis
 
@@ -624,7 +601,7 @@ else:
 ⚠️ **Warning**: Standard Ethereum signatures are 65 bytes (130 hex characters).
 Your signature appears to be {len(sig) // 2} bytes.
 """
-        
+
         context_section = ""
         if context:
             context_section = f"""
@@ -636,7 +613,7 @@ Based on this context, the signature likely represents:
 - An authorization or agreement related to the described action
 - A cryptographic proof of the signer's intent
 """
-        
+
         template = f"""# Understanding Ethereum Signatures
 
 {sig_analysis}
@@ -742,13 +719,5 @@ This is why proper signature schemes include these elements.
 The same data + key will always produce the same signature (deterministic
 signing). Different data or keys produce different signatures.
 """
-        
-        return [
-            PromptMessage(
-                role="user",
-                content=TextContent(
-                    type="text",
-                    text=template
-                )
-            )
-        ]
+
+        return [PromptMessage(role="user", content=TextContent(type="text", text=template))]

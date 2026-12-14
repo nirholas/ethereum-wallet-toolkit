@@ -10,14 +10,14 @@ from mcp.server.mcpserver import MCPServer
 
 def register_specification_resources(server: MCPServer) -> None:
     """Register specification resources with the MCP server."""
-    
+
     @server.resource("keystore://specification")
     async def get_keystore_specification() -> str:
         """
         Complete Web3 Secret Storage Definition V3 specification.
         """
         return KEYSTORE_SPECIFICATION
-    
+
     @server.resource("keystore://kdf-comparison")
     async def get_kdf_comparison() -> str:
         """

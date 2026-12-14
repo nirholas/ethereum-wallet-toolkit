@@ -6,7 +6,6 @@ Provides documentation on EIP-712 typed structured data standard.
 
 from mcp.server.mcpserver import MCPServer
 
-
 EIP712_SPECIFICATION = """
 # EIP-712: Typed Structured Data Signing
 
@@ -173,14 +172,14 @@ https://eips.ethereum.org/EIPS/eip-712
 
 def register_eip712_resources(server: MCPServer) -> None:
     """Register EIP-712 specification resources."""
-    
+
     @server.resource("eip712://specification")
     async def get_eip712_specification() -> str:
         """
         Get the full EIP-712 typed structured data specification.
         """
         return EIP712_SPECIFICATION
-    
+
     @server.resource("eip712://type-system")
     async def get_type_system() -> str:
         """
@@ -259,7 +258,7 @@ Alphabetically sorted dependencies:
 "Mail(Person from,Person to,string contents)Person(string name,address wallet)"
 ```
 """
-    
+
     @server.resource("eip712://hash-computation")
     async def get_hash_computation() -> str:
         """

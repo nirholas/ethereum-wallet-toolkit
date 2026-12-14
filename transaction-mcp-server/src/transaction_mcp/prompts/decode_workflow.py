@@ -9,7 +9,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_decode_prompts(server: MCPServer) -> None:
     """Register transaction decode workflow prompts."""
-    
+
     @server.prompt()
     async def decode_transaction_guide() -> str:
         """
@@ -93,7 +93,7 @@ Use `decode_calldata` to identify function.
 ✓ Chain ID matches network
 ✓ Nonce is current
 """
-    
+
     @server.prompt()
     async def analyze_suspicious_transaction() -> str:
         """
@@ -171,7 +171,7 @@ Verify value and token amounts:
 4. Verify amounts match expectations
 5. When in doubt, don't sign
 """
-    
+
     @server.prompt()
     async def transaction_history_analysis() -> str:
         """

@@ -9,7 +9,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_transfer_prompts(server: MCPServer) -> None:
     """Register ETH transfer workflow prompts."""
-    
+
     @server.prompt()
     async def eth_transfer_guide() -> str:
         """
@@ -79,7 +79,7 @@ For 0.1 ETH transfer at 30 gwei:
 ⚠️ Verify chain ID matches intended network
 ⚠️ Test with small amounts first
 """
-    
+
     @server.prompt()
     async def batch_transfer_planning() -> str:
         """
@@ -150,7 +150,7 @@ If a transaction fails:
 - Can replace with same nonce + higher gas
 - Subsequent transactions will wait
 """
-    
+
     @server.prompt()
     async def transaction_replacement_guide() -> str:
         """

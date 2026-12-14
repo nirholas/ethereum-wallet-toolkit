@@ -9,7 +9,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_gas_prompts(server: MCPServer) -> None:
     """Register gas workflow prompts."""
-    
+
     @server.prompt()
     async def gas_estimation_guide() -> str:
         """
@@ -92,7 +92,7 @@ At 30 gwei gas price:
 3. **Use EIP-1559**: More predictable, potential savings
 4. **Set appropriate limits**: Don't over-provision
 """
-    
+
     @server.prompt()
     async def eip1559_fee_setting() -> str:
         """
@@ -187,7 +187,7 @@ Monitor and adjust:
 2. If tx pending > 2 blocks, increase
 3. Replace with higher fees if needed
 """
-    
+
     @server.prompt()
     async def gas_optimization_strategies() -> str:
         """

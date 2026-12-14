@@ -7,7 +7,7 @@ from mcp.server.mcpserver import MCPServer
 
 def register_message_prompts(server: MCPServer) -> None:
     """Register message signing workflow prompts."""
-    
+
     @server.prompt()
     async def sign_message_workflow() -> str:
         """
@@ -43,7 +43,7 @@ Result: A signature that proves you control your wallet address
 
 Ready? Please provide your message and private key, and I'll use the `sign_message` tool.
 """
-    
+
     @server.prompt()
     async def sign_hex_message_workflow() -> str:
         """

@@ -6,7 +6,6 @@ Documentation on Ethereum signature formats and conventions.
 
 from mcp.server.mcpserver import MCPServer
 
-
 SIGNATURE_FORMATS = """
 # Ethereum Signature Formats
 
@@ -132,14 +131,14 @@ address = Account.recover_message(message, signature=sig)
 
 def register_signature_format_resources(server: MCPServer) -> None:
     """Register signature format documentation resources."""
-    
+
     @server.resource("signatures://formats")
     async def get_signature_formats() -> str:
         """
         Get comprehensive documentation on Ethereum signature formats.
         """
         return SIGNATURE_FORMATS
-    
+
     @server.resource("signatures://v-values")
     async def get_v_values() -> str:
         """
@@ -185,7 +184,7 @@ def detect_v_format(v):
         return "unknown"
 ```
 """
-    
+
     @server.resource("signatures://eip2")
     async def get_eip2_info() -> str:
         """

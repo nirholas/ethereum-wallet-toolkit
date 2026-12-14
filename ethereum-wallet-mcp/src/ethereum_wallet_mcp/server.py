@@ -11,18 +11,17 @@ from typing import Any
 
 from mcp.server.mcpserver import MCPServer
 
-from .tools.wallet_generation import register_wallet_tools
-from .tools.signing import register_signing_tools
-from .tools.typed_data import register_typed_data_tools
-from .prompts.wallet_prompts import register_wallet_prompts
 from .prompts.signing_prompts import register_signing_prompts
+from .prompts.wallet_prompts import register_wallet_prompts
 from .resources.documentation import register_documentation_resources
 from .resources.signing_resources import register_signing_resources
+from .tools.signing import register_signing_tools
+from .tools.typed_data import register_typed_data_tools
+from .tools.wallet_generation import register_wallet_tools
 
 # Configure logging
 logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger("ethereum-wallet-mcp")
 
@@ -30,28 +29,28 @@ logger = logging.getLogger("ethereum-wallet-mcp")
 def create_server() -> MCPServer:
     """
     Create and configure the MCP server with all tools, prompts, and resources.
-    
+
     Returns:
         MCPServer: Configured MCP server instance
     """
     server = MCPServer("ethereum-wallet-mcp")
-    
+
     # Register all components
     # Wallet tools
     register_wallet_tools(server)
-    
+
     # Signing tools
     register_signing_tools(server)
     register_typed_data_tools(server)
-    
+
     # Prompts
     register_wallet_prompts(server)
     register_signing_prompts(server)
-    
+
     # Resources
     register_documentation_resources(server)
     register_signing_resources(server)
-    
+
     logger.info("Ethereum Wallet MCP Server initialized")
     logger.info("Registered tools: wallet generation, HD wallets, vanity addresses")
     logger.info("Registered tools: message signing, typed data signing, signature verification")
@@ -59,7 +58,7 @@ def create_server() -> MCPServer:
     logger.info("Registered prompts: permit signing, signature verification guides")
     logger.info("Registered resources: BIP39 docs, derivation paths, wordlists")
     logger.info("Registered resources: EIP-191 docs, EIP-712 docs, signing templates")
-    
+
     return server
 
 
