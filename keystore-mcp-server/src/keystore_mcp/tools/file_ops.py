@@ -222,6 +222,12 @@ def register_file_tools(server: MCPServer) -> None:
                 keystore = json.loads(keystore)
             except json.JSONDecodeError as e:
                 return {"error": True, "code": "INVALID_JSON", "message": f"Invalid JSON: {e}"}
+        if not isinstance(keystore, dict):
+            return {
+                "error": True,
+                "code": "INVALID_KEYSTORE",
+                "message": "Keystore must be a JSON object",
+            }
 
         # Decrypt keystore using decrypt tool
         from eth_account import Account
@@ -243,7 +249,7 @@ def register_file_tools(server: MCPServer) -> None:
                 "message": f"Invalid keystore: {', '.join(validation['errors'])}",
             }
 
-        crypto = keystore.get("crypto") or keystore.get("Crypto")
+        crypto: dict = keystore.get("crypto") or keystore.get("Crypto") or {}
 
         try:
             # Extract parameters
@@ -290,6 +296,7 @@ def register_file_tools(server: MCPServer) -> None:
             address = to_checksum_address(account.address)
 
             # Format private key
+            content: str | bytes
             if output_format == "hex":
                 content = "0x" + private_key_bytes.hex()
             elif output_format == "raw_bytes":

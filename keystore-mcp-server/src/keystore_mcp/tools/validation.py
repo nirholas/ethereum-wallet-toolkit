@@ -29,6 +29,12 @@ def get_keystore_info_impl(keystore: dict | str) -> dict:
             keystore = json.loads(keystore)
         except json.JSONDecodeError as e:
             return {"error": True, "code": "INVALID_JSON", "message": f"Invalid JSON: {e}"}
+    if not isinstance(keystore, dict):
+        return {
+            "error": True,
+            "code": "INVALID_KEYSTORE",
+            "message": "Keystore must be a JSON object",
+        }
 
     # Basic validation
     validation = validate_keystore_structure(keystore)
@@ -104,6 +110,12 @@ def validate_keystore_impl(keystore: dict | str, strict: bool = False) -> dict:
                 "warnings": [],
                 "checks": {},
             }
+    if not isinstance(keystore, dict):
+        return {
+            "error": True,
+            "code": "INVALID_KEYSTORE",
+            "message": "Keystore must be a JSON object",
+        }
 
     # Run validation
     result = validate_keystore_structure(keystore, strict=strict)

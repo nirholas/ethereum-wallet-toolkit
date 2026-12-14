@@ -220,7 +220,7 @@ def list_keystore_files(directory: str | Path) -> list[dict]:
             file_info = secure_read_file(file_path)
             keystore = file_info.get("content_json")
 
-            if keystore and "crypto" in keystore or "Crypto" in keystore:
+            if isinstance(keystore, dict) and ("crypto" in keystore or "Crypto" in keystore):
                 keystores.append(
                     {
                         "filepath": file_info["filepath"],

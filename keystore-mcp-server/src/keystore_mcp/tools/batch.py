@@ -104,7 +104,7 @@ def register_batch_tools(server: MCPServer) -> None:
 
                 # Validate private key
                 is_valid, error, key_bytes = validate_private_key(private_key)
-                if not is_valid:
+                if not is_valid or key_bytes is None:
                     errors.append({"index": i, "error": error})
                     continue
 

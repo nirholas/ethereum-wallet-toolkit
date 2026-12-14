@@ -37,6 +37,12 @@ def decrypt_keystore_impl(keystore: dict | str, password: str, return_format: st
             keystore = json.loads(keystore)
         except json.JSONDecodeError as e:
             return {"error": True, "code": "INVALID_JSON", "message": f"Invalid JSON: {e}"}
+    if not isinstance(keystore, dict):
+        return {
+            "error": True,
+            "code": "INVALID_KEYSTORE",
+            "message": "Keystore must be a JSON object",
+        }
 
     # Validate keystore structure
     validation = validate_keystore_structure(keystore)
@@ -56,7 +62,7 @@ def decrypt_keystore_impl(keystore: dict | str, password: str, return_format: st
         }
 
     # Get crypto section
-    crypto = keystore.get("crypto") or keystore.get("Crypto")
+    crypto: dict = keystore.get("crypto") or keystore.get("Crypto") or {}
 
     try:
         # Extract parameters
@@ -157,6 +163,12 @@ def change_keystore_password_impl(
             keystore = json.loads(keystore)
         except json.JSONDecodeError as e:
             return {"error": True, "code": "INVALID_JSON", "message": f"Invalid JSON: {e}"}
+    if not isinstance(keystore, dict):
+        return {
+            "error": True,
+            "code": "INVALID_KEYSTORE",
+            "message": "Keystore must be a JSON object",
+        }
 
     # Validate new password
     if not new_password:

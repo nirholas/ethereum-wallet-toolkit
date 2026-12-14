@@ -56,7 +56,7 @@ def encrypt_keystore_impl(
     """
     # Validate private key
     is_valid, error, key_bytes = validate_private_key(private_key)
-    if not is_valid:
+    if not is_valid or key_bytes is None:
         return {"error": True, "code": "INVALID_KEY", "message": error}
 
     # Validate password
@@ -204,7 +204,3 @@ def register_encrypt_tools(server: MCPServer) -> None:
             - security_level: "standard", "light", or "custom"
         """
         return encrypt_keystore_impl(private_key, password, kdf, iterations, work_factor)
-
-    # Store reference for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["encrypt_keystore"] = encrypt_keystore
