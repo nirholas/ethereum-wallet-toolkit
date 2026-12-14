@@ -12,26 +12,14 @@ import { getRandomBytesSync } from 'ethereum-cryptography/random.js';
 
 // BIP39/BIP32 for mnemonic support  
 import { generateMnemonic, mnemonicToSeedSync, validateMnemonic } from '@scure/bip39';
-import { wordlist as englishWordlist } from '@scure/bip39/wordlists/english';
+import { wordlist as englishWordlist } from '@scure/bip39/wordlists/english.js';
 import { HDKey } from '@scure/bip32';
 
 // Transaction support
-import { LegacyTransaction, FeeMarketEIP1559Transaction } from '@ethereumjs/tx';
-import { Common, Chain, Hardfork } from '@ethereumjs/common';
+import { createLegacyTx, createFeeMarket1559Tx } from '@ethereumjs/tx';
+import { createCustomCommon, Mainnet } from '@ethereumjs/common';
 import { RLP } from '@ethereumjs/rlp';
-import { 
-    privateToPublic, 
-    publicToAddress, 
-    toChecksumAddress,
-    isValidAddress,
-    isValidChecksumAddress,
-    ecsign,
-    ecrecover,
-    hashPersonalMessage,
-    bytesToHex,
-    hexToBytes,
-    bigIntToHex
-} from '@ethereumjs/util';
+import { toChecksumAddress, bytesToHex } from '@ethereumjs/util';
 
 // Helper functions
 function stripHexPrefix(str) {
@@ -174,12 +162,12 @@ export function signTransaction(txParams, privateKey, chainId = 1) {
         ? cryptoHexToBytes(stripHexPrefix(privateKey))
         : privateKey;
     
-    const common = Common.custom({ chainId: BigInt(chainId) });
+    const common = createCustomCommon({ chainId: Number(chainId) }, Mainnet);
     
     let tx;
     if (txParams.maxFeePerGas) {
         // EIP-1559 transaction
-        tx = FeeMarketEIP1559Transaction.fromTxData({
+        tx = createFeeMarket1559Tx({
             to: txParams.to,
             value: BigInt(txParams.value || 0),
             nonce: BigInt(txParams.nonce || 0),
@@ -191,7 +179,7 @@ export function signTransaction(txParams, privateKey, chainId = 1) {
         }, { common });
     } else {
         // Legacy transaction
-        tx = LegacyTransaction.fromTxData({
+        tx = createLegacyTx({
             to: txParams.to,
             value: BigInt(txParams.value || 0),
             nonce: BigInt(txParams.nonce || 0),
