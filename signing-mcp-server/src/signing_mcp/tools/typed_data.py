@@ -528,11 +528,3 @@ def register_typed_data_tools(server: MCPServer) -> None:
             return get_typed_data_template_impl(template_name)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["sign_typed_data"] = sign_typed_data
-    server._tools["verify_typed_data"] = verify_typed_data
-    server._tools["recover_typed_data_signer"] = recover_typed_data_signer
-    server._tools["hash_typed_data"] = hash_typed_data
-    server._tools["get_typed_data_template"] = get_typed_data_template

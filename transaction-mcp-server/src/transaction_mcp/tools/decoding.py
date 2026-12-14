@@ -283,8 +283,3 @@ def register_decoding_tools(server: MCPServer) -> None:
             return analyze_transaction_impl(raw_tx)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["decode_raw_transaction"] = decode_raw_transaction
-    server._tools["analyze_transaction"] = analyze_transaction

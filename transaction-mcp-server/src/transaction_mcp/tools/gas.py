@@ -88,7 +88,11 @@ def estimate_transaction_cost_impl(
     """
     Estimate the cost of a transaction.
     """
-    result = {"gas_limit": gas_limit, "value_eth": value_eth, "value_wei": int(value_eth * ETHER)}
+    result: Dict[str, Any] = {
+        "gas_limit": gas_limit,
+        "value_eth": value_eth,
+        "value_wei": int(value_eth * ETHER),
+    }
 
     if gas_price_gwei is not None:
         # Legacy calculation
@@ -303,10 +307,3 @@ def register_gas_tools(server: MCPServer) -> None:
             return calculate_gas_for_data_impl(data)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["convert_gas_units"] = convert_gas_units
-    server._tools["estimate_transaction_cost"] = estimate_transaction_cost
-    server._tools["get_gas_estimate"] = get_gas_estimate
-    server._tools["calculate_gas_for_data"] = calculate_gas_for_data

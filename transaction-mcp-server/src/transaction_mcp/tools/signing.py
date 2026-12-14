@@ -301,9 +301,3 @@ def register_signing_tools(server: MCPServer) -> None:
             return recover_transaction_signer_impl(raw_tx)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["sign_transaction"] = sign_transaction
-    server._tools["sign_transaction_object"] = sign_transaction_object
-    server._tools["recover_transaction_signer"] = recover_transaction_signer

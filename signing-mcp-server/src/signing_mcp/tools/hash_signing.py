@@ -5,7 +5,7 @@ Dangerous tool for signing raw hashes - requires acknowledgement.
 """
 
 import re
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 from eth_account import Account
 from mcp.server.mcpserver import MCPServer
@@ -121,7 +121,7 @@ def sign_hash_impl(
 
 
 def verify_hash_signature_impl(
-    message_hash: str, signature: str, expected_signer: str = None
+    message_hash: str, signature: str, expected_signer: Optional[str] = None
 ) -> Dict[str, Any]:
     """
     Verify a signature over a raw hash.
@@ -191,7 +191,3 @@ def register_hash_signing_tools(server: MCPServer) -> None:
             return sign_hash_impl(message_hash, private_key, risk_acknowledgement)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store reference for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["sign_hash"] = sign_hash

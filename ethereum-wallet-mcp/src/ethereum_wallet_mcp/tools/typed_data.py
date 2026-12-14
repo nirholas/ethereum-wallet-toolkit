@@ -27,7 +27,7 @@ from mcp.server.mcpserver import MCPServer
 # EIP-712 Templates
 # ============================================================================
 
-TYPED_DATA_TEMPLATES = {
+TYPED_DATA_TEMPLATES: Dict[str, Dict[str, Any]] = {
     "permit": {
         "description": "ERC-20 Permit (EIP-2612) - Gasless token approvals",
         "template": {
@@ -500,7 +500,7 @@ def _extract_message_hash(signed) -> str:
     """Extract message hash from a signed message object."""
     msg_hash = getattr(signed, "message_hash", None) or getattr(signed, "messageHash", None)
     if msg_hash:
-        hash_hex = msg_hash.hex()
+        hash_hex: str = msg_hash.hex()
         if not hash_hex.startswith("0x"):
             hash_hex = "0x" + hash_hex
         return hash_hex

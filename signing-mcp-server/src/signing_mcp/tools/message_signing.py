@@ -314,10 +314,3 @@ def register_message_signing_tools(server: MCPServer) -> None:
             return recover_signer_impl(message, signature)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["sign_message"] = sign_message
-    server._tools["sign_message_hex"] = sign_message_hex
-    server._tools["verify_message"] = verify_message
-    server._tools["recover_signer"] = recover_signer

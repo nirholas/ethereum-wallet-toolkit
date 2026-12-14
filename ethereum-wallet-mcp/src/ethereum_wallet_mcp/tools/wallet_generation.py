@@ -20,6 +20,7 @@ from typing import Any, Optional
 
 from eth_account import Account
 from eth_account.hdaccount import ETHEREUM_DEFAULT_PATH
+from eth_account.signers.local import LocalAccount
 from eth_keys import keys
 from eth_utils import is_hex, to_checksum_address
 from mcp.server.mcpserver import MCPServer
@@ -107,7 +108,7 @@ class WalletResult:
     passphrase_used: bool = False
 
     def to_dict(self) -> dict:
-        result = {
+        result: dict[str, Any] = {
             "address": self.address,
             "private_key": self.private_key,
             "public_key": self.public_key,
@@ -176,7 +177,7 @@ class VanityResult:
 # ============================================================================
 
 
-def _get_public_key(account: Account) -> str:
+def _get_public_key(account: LocalAccount) -> str:
     """
     Extract the public key from an eth-account Account object.
 
@@ -313,10 +314,10 @@ def _calculate_vanity_difficulty(
     if case_sensitive:
         # Each hex char has 16 possibilities, but case-sensitive reduces matches
         # Addresses are checksummed, so roughly half the chars are upper/lower
-        return 16**total_chars
+        return int(16**total_chars)
     else:
         # Case-insensitive: 16 possibilities per character
-        return 16**total_chars
+        return int(16**total_chars)
 
 
 def _word_count_to_entropy_bits(word_count: int) -> int:

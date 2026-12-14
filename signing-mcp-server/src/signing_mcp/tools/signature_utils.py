@@ -295,10 +295,3 @@ def register_signature_utils(server: MCPServer) -> None:
             return validate_signature_format_impl(signature)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["decompose_signature"] = decompose_signature
-    server._tools["compose_signature"] = compose_signature
-    server._tools["normalize_signature"] = normalize_signature
-    server._tools["validate_signature_format"] = validate_signature_format

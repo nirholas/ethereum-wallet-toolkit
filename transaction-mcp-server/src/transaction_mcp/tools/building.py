@@ -165,7 +165,7 @@ def build_transaction_impl(
         data = "0x"
 
     # Build base transaction
-    tx = {
+    tx: Dict[str, Any] = {
         "to": to_addr,
         "value": value,
         "nonce": nonce,
@@ -399,9 +399,3 @@ def register_building_tools(server: MCPServer) -> None:
             return compare_transactions_impl(tx1, tx2)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["build_transaction"] = build_transaction
-    server._tools["validate_transaction"] = validate_transaction
-    server._tools["compare_transactions"] = compare_transactions

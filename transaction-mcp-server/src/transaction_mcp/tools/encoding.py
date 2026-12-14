@@ -336,11 +336,3 @@ def register_encoding_tools(server: MCPServer) -> None:
             return decode_calldata_impl(calldata)
         except Exception as e:
             return {"error": True, "message": str(e)}
-
-    # Store references for testing
-    server._tools = getattr(server, "_tools", {})
-    server._tools["encode_transfer"] = encode_transfer
-    server._tools["encode_approve"] = encode_approve
-    server._tools["encode_transfer_from"] = encode_transfer_from
-    server._tools["encode_function_call"] = encode_function_call
-    server._tools["decode_calldata"] = decode_calldata
