@@ -19,9 +19,9 @@
     "ethers": "^6.17.0"
   },
   "devDependencies": {
-    "vite": "^8.3.8",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.173.1"
   },
   "overrides": {
     "ws@<8.23.0": "^8.23.0"
